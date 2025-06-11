@@ -1,5 +1,3 @@
-## Quick Start
-
 Get started with PyRC in a few easy steps.
 
 ### Prerequisites

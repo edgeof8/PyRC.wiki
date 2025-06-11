@@ -1,7 +1,3 @@
-## Command System
-
-PyRC features a powerful and extensible command system that handles both built-in client commands and custom commands defined by scripts.
-
 **Dynamic & Modular:** The command system allows new commands to be added easily without modifying core client logic.
 
 ### Command Structure
@@ -193,7 +189,54 @@ async def handle_file_upload(self, args_str: str):
 
     # Report final status
     if status == 'COMPLETED':
-        await self.show_success(f"File sent to {nick}")
+        await self.show_success(f"File sent to nick}")
     else:
         await self.show_error(f"Transfer failed: {status}")
 ```
+
+</file_content>
+
+IMPORTANT: For any future changes to this file, use the final_file_content shown above as your reference. This content reflects the current state of the file, including any auto-formatting (e.g., if you used single quotes but the formatter converted them to double quotes). Always base your SEARCH/REPLACE operations on this final version to ensure accuracy.<environment_details>
+
+# VSCode Visible Files
+
+PyRC.wiki/Command-System.md
+
+# VSCode Open Tabs
+
+logs/pyrc_core.log
+PyRC.wiki/Home.md
+PyRC.wiki/style-guide.md
+PyRC.wiki/\_Sidebar.md
+PyRC.wiki/Advanced-Usage.md
+PyRC.wiki/API-Documentation.md
+PyRC.wiki/Architecture-Supplement.md
+PyRC.wiki/Getting-Started.md
+PyRC.wiki/Development-Setup.md
+PyRC.wiki/Building-From-Source.md
+PyRC.wiki/Core-Components.md
+PyRC.wiki/UI-System.md
+PyRC.wiki/Scripting.md
+PyRC.wiki/Script-API-Reference.md
+PyRC.wiki/State-Management.md
+PyRC.wiki/Debugging-And-Logging.md
+PyRC.wiki/Troubleshooting.md
+PyRC.wiki/Support.md
+PyRC.wiki/License.md
+PyRC.wiki/Acknowledgments.md
+PyRC.wiki/Quick-Start.md
+PyRC.wiki/Contributing.md
+PyRC.wiki/Command-System.md
+
+# Current Time
+
+6/11/2025, 1:56:41 AM (Europe/London, UTC+1:00)
+
+# Context Window Usage
+
+421,015 / 1,048.576K tokens used (40%)
+
+# Current Mode
+
+ACT MODE
+</environment_details>

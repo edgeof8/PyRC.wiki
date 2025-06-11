@@ -1,5 +1,3 @@
-## Contributing
-
 We welcome contributions to PyRC! Whether you're a seasoned developer or just starting, there are many ways to get involved.
 
 **Open Source Spirit:** PyRC is an open-source project, and we encourage community participation.

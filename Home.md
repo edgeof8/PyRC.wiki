@@ -1,5 +1,3 @@
-## Welcome to PyRC
-
 A modern, extensible IRC client built with Python
 
 ### Key Features

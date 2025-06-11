@@ -1,5 +1,3 @@
-## Direct Client-to-Client (DCC)
-
 PyRC implements the DCC protocol, enabling secure and efficient direct communication and file transfers between IRC clients without relaying data through the IRC server. This provides better speed and reliability for large transfers.
 
 **DCC Overview:** DCC establishes a direct TCP connection between two IRC clients. PyRC's DCC implementation is robust, supporting various transfer modes and security features.
