@@ -23,32 +23,32 @@ New to PyRC? Begin with our quick start guide to get up and running in minutes.
 #### Advanced Usage
 
 Unlock PyRC's full potential with advanced configurations and features.
-[Learn More](advanced-usage.md)
+[Learn More](Advanced-Usage.md)
 
 #### Development
 
 Set up your development environment and contribute to the project.
-[Developer Docs](development-setup.md)
+[Developer Docs](Development-Setup.md)
 
 #### API Reference
 
 Complete documentation of PyRC's extensibility APIs.
-[API Docs](api-documentation.md)
+[API Docs](API-Documentation.md)
 
 #### Command System
 
 Explore the built-in command set and how to extend it.
-[Command Docs](command-system.md)
+[Command Docs](Command-System.md)
 
 #### Scripting
 
 Learn how to customize PyRC with Python scripts.
-[Scripting Docs](scripting.md) <!-- Assuming scripting.html will be scripting.md -->
+[Scripting Docs](Scripting.md)
 
 #### State Management
 
 Understand how PyRC manages and persists its state.
-[State Docs](state-management.md) <!-- Assuming state-management.html will be state-management.md -->
+[State Docs](State-Management.md)
 
 ### Quick Install
 

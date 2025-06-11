@@ -48,7 +48,7 @@ username = yourusername
 realname = Your Real Name
 ```
 
-For more detailed configuration options, refer to the [Advanced Usage](advanced-usage.md) section.
+For more detailed configuration options, refer to the [Advanced Usage](Advanced-Usage.md) section.
 
 ### Running PyRC
 
@@ -76,4 +76,4 @@ pyrc --headless --connect irc.libera.chat
 
 #### Troubleshooting
 
-If you encounter any issues, please refer to the [Troubleshooting](troubleshooting.md) guide for common problems and solutions, or check the [Debugging and Logging](debugging-and-logging.md) page.
+If you encounter any issues, please refer to the [Troubleshooting](Troubleshooting.md) guide for common problems and solutions, or check the [Debugging And Logging](Debugging-And-Logging.md) page.

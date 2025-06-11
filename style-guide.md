@@ -109,9 +109,3 @@ graph TD
   A --> D[Examples]
   A --> E[Response Codes]
 ```
-
-Would you like me to:
-
-1. Add more component examples
-2. Include specific CSS rules
-3. Proceed with implementation
