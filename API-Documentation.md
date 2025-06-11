@@ -1440,120 +1440,83 @@ def unload(self):
 | `subscribe_to_event(event_name, handler)`                  | Subscribe to an event.               |
 | `get_current_context_name()`                               | Get the name of the current context. |
 
-### Available Events
+### Available Script Events
 
-Scripts can subscribe to various IRC and client events. Here are the most commonly used ones:
+Scripts can subscribe to a variety of events. The `event_data` dictionary passed to handlers typically includes `timestamp`, `raw_line` (if applicable from a server message), and `client_nick`. Below are key events mentioned in `README.md` and their specific additional `event_data` keys.
 
-> **Tip:** Use `self.api.subscribe_to_event("event_name", self.handler_method)` to listen for these events in your script.
+### Client Lifecycle Events
 
-| Event           | Description                      | Event Data                                  |
-| --------------- | -------------------------------- | ------------------------------------------- |
-| `on_connect`    | When connecting to a server      | `{"server", "port", "nick", "ssl"}`         |
-| `on_disconnect` | When disconnecting from a server | `{"server", "port", "reason"}`              |
-| `on_privmsg`    | When receiving a private message | `{"target", "nick", "hostmask", "message"}` |
-| `on_join`       | When a user joins a channel      | `{"channel", "nick", "hostmask"}`           |
-| `on_part`       | When a user leaves a channel     | `{"channel", "nick", "hostmask", "reason"}` |
+- **`CLIENT_CONNECTING`**: Fired when a new connection attempt is initiated.
+  - `event_data` keys: `server` (str), `port` (int), `nick` (str), `ssl` (bool).
+- **`CLIENT_CONNECTED`**: Fired when TCP/IP connection is established and CAP negotiation begins.
+  - `event_data` keys: `server` (str), `port` (int), `nick` (str), `ssl` (bool).
+- **`CLIENT_CAP_NEGOTIATION_START`**: Fired when capability negotiation begins.
+  - `event_data` keys: `capabilities` (List[str] - requested capabilities).
+- **`CLIENT_CAP_NEGOTIATION_COMPLETE`**: Fired when capability negotiation completes.
+  - `event_data` keys: `negotiated_capabilities` (List[str]).
+- **`CLIENT_AUTHENTICATING`**: Fired when SASL authentication begins.
+  - `event_data` keys: `mechanism` (str).
+- **`CLIENT_AUTHENTICATED`**: Fired upon successful SASL authentication.
+  - `event_data` keys: `account` (str - account name if available).
+- **`CLIENT_REGISTERING`**: Fired when sending NICK/USER registration commands.
+  - `event_data` keys: `nick` (str), `username` (str), `realname` (str).
+- **`CLIENT_REGISTERED`**: Fired upon receiving RPL_WELCOME (001).
+  - `event_data` keys: `nick` (str), `server_message` (str), `hostname` (str).
+- **`CLIENT_READY`**: Fired after successful registration and initial auto-join actions.
+  - `event_data` keys: `nick` (str), `channels` (List[str]).
+- **`CLIENT_DISCONNECTED`**: Fired when connection is lost or closed.
+  - `event_data` keys: `server` (str), `port` (int), `reason` (str), `reconnecting` (bool).
+- **`CLIENT_RECONNECTING`**: Fired when a reconnection attempt is initiated.
+  - `event_data` keys: `attempt` (int), `max_attempts` (int).
+- **`CLIENT_MESSAGE_ADDED_TO_CONTEXT`**: Fired when any message is added to any context's buffer by `IRCClient_Logic.add_message`.
+  - `event_data` keys: `context_name` (str), `text` (str - the full line added, including timestamp/prefix), `color_key_or_attr` (Any), `source_full_ident` (Optional[str]), `is_privmsg_or_notice` (bool).
+- **`CLIENT_NICK_CHANGED`**: Fired specifically when PyRC's own nickname successfully changes.
+  - `event_data` additional keys: `old_nick` (str), `new_nick` (str).
+- **`CLIENT_SHUTDOWN_FINAL`**: Fired just before application exit, _after_ `curses` UI is down (if UI was active).
 
-### Best Practices
+### IRC Message & Command Events
 
-Follow these guidelines to write high-quality PyRC scripts:
+- **`PRIVMSG`**: For channel and private messages.
+  - `event_data` additional keys: `nick` (str), `userhost` (str), `target` (str), `message` (str), `is_channel_msg` (bool), `tags` (Dict[str, Any] - parsed IRCv3 message tags).
+- **`NOTICE`**: For IRC NOTICEs.
+  - `event_data` additional keys: `nick` (str), `userhost` (str), `target` (str), `message` (str), `is_channel_notice` (bool), `tags` (Dict[str, Any]).
+- **`JOIN`**: When a user (including client) joins.
+  - `event_data` additional keys: `nick` (str), `userhost` (str - if available from server, e.g. with extended-join), `channel` (str), `account` (str - if available, e.g. with extended-join), `real_name` (str - if available, e.g. with extended-join), `is_self` (bool).
+- **`CHANNEL_FULLY_JOINED`**: Fired after a channel is successfully joined and RPL_ENDOFNAMES (or equivalent) is received.
+  - `event_data` additional keys: `channel_name` (str).
+- **`PART`**: When a user (including client) parts.
+  - `event_data` additional keys: `nick` (str), `userhost` (str), `channel` (str), `reason` (str), `is_self` (bool).
+- **`QUIT`**: When a user quits.
+  - `event_data` additional keys: `nick` (str), `userhost` (str), `reason` (str).
+- **`NICK`**: When any user changes their nickname.
+  - `event_data` additional keys: `old_nick` (str), `new_nick` (str), `userhost` (str), `is_self` (bool).
+- **`MODE`**: When a mode change occurs (raw event).
+  - `event_data` additional keys: `nick` (str - setter), `userhost` (str - setter's host), `target` (str - channel/nick affected), `modes_and_params` (str - raw mode string), `parsed_modes` (List[Dict] - structured mode changes).
+- **`CHANNEL_MODE_APPLIED`**: Fired after a channel MODE is processed and applied.
+  - `event_data` additional keys: `channel` (str), `setter_nick` (str), `setter_userhost` (str), `mode_changes` (List[Dict] - structured), `current_channel_modes` (List[str]).
+- **`TOPIC`**: When a channel topic is changed or viewed.
+  - `event_data` additional keys: `nick` (str - setter), `userhost` (str), `channel` (str), `topic` (str).
+- **`CHGHOST`**: When a user's host changes.
+  - `event_data` additional keys: `nick` (str), `new_ident` (str), `new_host` (str), `userhost` (str - old userhost).
 
-**Script Organization**
+### Raw IRC Lines & Numerics
 
-- Keep your script focused on a single purpose
-- Use separate files for large scripts or related functionality
-- Include comprehensive docstrings and comments
-- Follow Python naming conventions (PEP 8)
+- **`RAW_IRC_LINE`**: Fired for _every_ complete raw line received from the server _before_ PyRC's internal parsing.
+  - `event_data` keys: `raw_line` (str).
+- **`RAW_IRC_NUMERIC`**: Fired for all numeric replies from the server.
+  - `event_data` keys: `numeric` (int), `source` (str - server name), `params_list` (List[str] - full parameters), `display_params_list` (List[str] - parameters with client nick removed if first), `trailing` (Optional[str]), `tags` (Dict[str, Any]).
 
-**Error Handling**
-
-- Always use try/except blocks for I/O operations
-- Validate user input in command handlers
-- Use `self.api.log_error()` to log errors
-- Provide helpful error messages to users
+**Example Event Subscription:**
 
 ```python
-try:
-    # Potentially dangerous operation
-    result = some_operation()
-except Exception as e:
-    self.api.log_error(f"Error in operation: {e}")
-    await self.api.send_message(
-        target=self.api.get_current_context_name(),
-        message="An error occurred. Please try again later."
-    )
+async def my_privmsg_handler(event_data: Dict[str, Any]):
+    nick = event_data.get("nick")
+    message = event_data.get("message")
+    # ... do something ...
+
+self.api.subscribe_to_event("PRIVMSG", my_privmsg_handler)
 ```
 
-**Performance Considerations**
+---
 
-- Use async/await for I/O operations
-- Cache frequently accessed data
-- Be mindful of rate limits when sending messages
-- Clean up resources in the `unload()` method
-
-### Complete Example: Welcome Bot
-
-This example demonstrates a complete script that welcomes users when they join a channel and remembers who it has already welcomed:
-
-```python
-from pyrc_core.scripting.script_base import ScriptBase
-from typing import Dict, Any
-import json
-import os
-
-class WelcomeScript(ScriptBase):
-    """A simple script that welcomes users when they join a channel."""
-
-    def __init__(self, api):
-        super().__init__(api)
-        self.welcomed_users = set()
-
-    def load(self):
-        # Subscribe to join events
-        self.api.subscribe_to_event("on_join", self.handle_join)
-
-        # Load previously welcomed users
-        data_file = os.path.join(self.get_script_data_dir(), "welcomed.json")
-        if os.path.exists(data_file):
-            try:
-                with open(data_file, 'r') as f:
-                    self.welcomed_users = set(json.load(f))
-            except Exception as e:
-                self.api.log_error(f"Error loading welcomed users: {e}")
-
-    def unload(self):
-        # Save welcomed users
-        data_file = os.path.join(self.get_script_data_dir(), "welcomed.json")
-        try:
-            with open(data_file, 'w') as f:
-                json.dump(list(self.welcomed_users), f)
-        except Exception as e:
-            self.api.log_error(f"Error saving welcomed users: {e}")
-
-    async def handle_join(self, event_data: Dict[str, Any]) -> None:
-        """Handle join events and welcome new users."""
-        channel = event_data.get("channel", "")
-        nick = event_data.get("nick", "")
-
-        # Skip our own joins
-        if nick == self.api.get_client_nick():
-            return
-
-        # Skip if we've already welcomed this user
-        user_key = f"{channel}:{nick}"
-        if user_key in self.welcomed_users:
-            return
-
-        # Send welcome message
-        await self.api.send_message(
-            target=channel,
-            message=f"Welcome to {channel}, {nick}! Type /help for help."
-        )
-
-        # Remember we've welcomed them
-        self.welcomed_users.add(user_key)
-
-# Required function to create an instance of the script
-def create_script(api):
-    return WelcomeScript(api)
-```
+**Note**: This API reference is based on information available in `README.md` and related documentation. The exact method signatures, return types, and available events might have evolved. Always refer to the latest PyRC source code (especially `pyrc_core/scripting/script_api_handler.py`) for the most accurate and complete API details.
