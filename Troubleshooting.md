@@ -1,5 +1,3 @@
-# Troubleshooting Common Issues
-
 This page provides guidance on troubleshooting common problems you might encounter while using PyRC. For detailed logging and debugging techniques, refer to the [Debugging And Logging](Debugging-And-Logging.md) page.
 
 ## General Troubleshooting Steps

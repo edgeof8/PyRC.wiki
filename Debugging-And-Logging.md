@@ -1,5 +1,3 @@
-# Debugging And Logging
-
 Effective logging is crucial for understanding PyRC's behavior, troubleshooting issues, and aiding in development. This page outlines PyRC's logging capabilities and provides tips for debugging.
 
 ## Logging Configuration

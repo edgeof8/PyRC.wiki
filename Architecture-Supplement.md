@@ -1,5 +1,3 @@
-# PyRC Architecture
-
 ## Architecture Overview
 
 PyRC is built with a modular, event-driven architecture that separates concerns and promotes maintainability. The application follows these key architectural principles:

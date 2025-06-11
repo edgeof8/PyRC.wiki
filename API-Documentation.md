@@ -1,5 +1,3 @@
-# PyRC API Reference
-
 ## API Overview
 
 PyRC provides a comprehensive API for extending and customizing the IRC client. This reference documents the public interfaces available to developers.

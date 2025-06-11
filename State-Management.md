@@ -1,5 +1,3 @@
-# State Management in PyRC
-
 PyRC employs a centralized `StateManager` component to robustly manage all client state. This system is designed to be the single source of truth for connection details, session information, user preferences, and runtime data, ensuring consistency and reliability.
 
 Refer to the [Core Components](Core-Components.md) page for `StateManager`'s role in the broader architecture.

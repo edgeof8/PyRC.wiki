@@ -1,5 +1,3 @@
-# Core Components
-
 PyRC is designed with a modular architecture, where distinct components handle specific aspects of the client's functionality. This separation of concerns promotes maintainability, testability, and extensibility. This page provides an overview of the primary components.
 
 For a higher-level view of how these components interact, see the [Architecture](Architecture.md) page. For a detailed file structure, refer to the [Codebase Overview](Codebase-Overview.md).

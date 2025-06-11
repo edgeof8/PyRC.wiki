@@ -1,5 +1,3 @@
-# Advanced Usage
-
 This page delves into more advanced configuration options, operational modes, and features of PyRC, allowing power users to tailor the client to their specific needs.
 
 ## Detailed Configuration (`pyterm_irc_config.ini`)

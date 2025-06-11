@@ -1,5 +1,3 @@
-# Development Setup
-
 This guide outlines the steps to set up a local development environment for PyRC, enabling you to contribute to the project, test changes, or run a development version.
 
 ## Prerequisites
@@ -41,8 +39,8 @@ On Windows, you will also need `windows-curses`. This is typically handled by in
       ```
     - **On Windows (Command Prompt/PowerShell)**:
       `bash
-    venv\Scripts\activate
-    `
+venv\Scripts\activate
+`
       Your command prompt should change to indicate that the virtual environment is active (e.g., `(venv) C:\path\to\PyRC>`).
 
 3.  **Install Dependencies**:

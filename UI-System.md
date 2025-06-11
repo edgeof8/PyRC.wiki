@@ -1,5 +1,3 @@
-# UI System
-
 PyRC features a responsive and modular terminal-based user interface (TUI) built using the Python `curses` library. This page provides an overview of its architecture and key components.
 
 For details on UI-related commands, see the [Command System](Command-System.md) documentation. For information on how views are managed, refer to the `ClientViewManager` section in [Core Components](Core-Components.md).

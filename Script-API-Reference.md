@@ -1,5 +1,3 @@
-# Script API Reference
-
 This page provides a reference for the `ScriptAPIHandler` object, which is exposed to PyRC scripts as `self.api`. This API is the primary way scripts interact with the PyRC client, send commands, handle events, and access client information.
 
 For a general guide on writing scripts, see [Scripting PyRC](Scripting.md).

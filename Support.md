@@ -1,5 +1,3 @@
-# Getting Support for PyRC
-
 If you encounter issues with PyRC, have questions, or want to suggest features, here's how you can get support or contribute:
 
 ## Reporting Issues (Bugs)

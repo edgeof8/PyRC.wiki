@@ -1,5 +1,3 @@
-# Building From Source
-
 This page details the steps to build PyRC from its source code. This is useful if you want to create distributable packages or test specific build configurations.
 
 ## Prerequisites

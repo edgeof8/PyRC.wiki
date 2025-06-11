@@ -1,5 +1,3 @@
-# Acknowledgments
-
 PyRC benefits from the work of many individuals and open-source projects. This page serves to acknowledge their contributions.
 
 ## Contributors

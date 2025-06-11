@@ -1,5 +1,3 @@
-# Getting Started with PyRC
-
 ## Introduction
 
 PyRC is a modern, asynchronous IRC client built with Python, designed to be both powerful and extensible. This guide will help you get started with PyRC, from installation to your first connection.

@@ -1,5 +1,3 @@
-# Scripting PyRC
-
 PyRC features a powerful and extensible Python scripting system, allowing users to customize and automate virtually every aspect of the client. Scripts can add new commands, respond to IRC events, interact with the UI, and manage client state.
 
 For a detailed list of API methods and events, refer to the [Script API Reference](Script-API-Reference.md) and the [API Documentation](API-Documentation.md).
