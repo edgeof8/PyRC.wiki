@@ -1,39 +1,39 @@
-### [PyRC Wiki Home](Home.md)
+### [[PyRC Wiki Home|Home]]
 
 **Getting Started**
 
-- [Quick Start](Quick-Start.md)
-- [Getting Started](Getting-Started.md)
-- [Development Setup](Development-Setup.md)
-- [Building From Source](Building-From-Source.md)
+- [[Quick Start|Quick-Start]]
+- [[Getting Started|Getting-Started]]
+- [[Development Setup|Development-Setup]]
+- [[Building From Source|Building-From-Source]]
 
 **Core Concepts & Architecture**
 
-- [Architecture](Architecture.md)
-- [Codebase Overview](Codebase-Overview.md)
-- [Core Components](Core-Components.md)
-- [Command System](Command-System.md)
-- [UI System](UI-System.md)
-- [DCC Support](DCC.md)
-- [Advanced Usage](Advanced-Usage.md)
+- [[Architecture|Architecture]]
+- [[Codebase Overview|Codebase-Overview]]
+- [[Core Components|Core-Components]]
+- [[Command System|Command-System]]
+- [[UI System|UI-System]]
+- [[DCC Support|DCC]]
+- [[Advanced Usage|Advanced-Usage]]
 
 **Extensibility & API**
 
-- [API Documentation](API-Documentation.md)
-- [Script API Reference](Script-API-Reference.md)
+- [[API Documentation|API-Documentation]]
+- [[Script API Reference|Script-API-Reference]]
 
 **Contributing & Development**
 
-- [Contributing](Contributing.md)
-- [Style Guide](Style-Guide.md)
+- [[Contributing|Contributing]]
+- [[Style Guide|Style-Guide]]
 
 **Support & Troubleshooting**
 
-- [Debugging And Logging](Debugging-And-Logging.md)
-- [Troubleshooting](Troubleshooting.md)
-- [Support](Support.md)
+- [[Debugging And Logging|Debugging-And-Logging]]
+- [[Troubleshooting|Troubleshooting]]
+- [[Support|Support]]
 
 **Legal & Meta**
 
-- [License](License.md)
-- [Acknowledgments](Acknowledgments.md)
+- [[License|License]]
+- [[Acknowledgments|Acknowledgments]]
