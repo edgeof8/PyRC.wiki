@@ -117,3 +117,24 @@ Direct Client-to-Client (DCC) allows for direct file transfers and chats between
 - Configure DCC behavior extensively via the `[DCC]` section in `pyterm_irc_config.ini`.
 - Use commands like `/dcc send`, `/dcc get`, `/dcc list`, etc.
 - For a full guide on DCC features and commands, refer to [DCC Support](DCC.md).
+
+## Inter-Process Communication (IPC) for Scripting and Remote Control
+
+PyRC's new IPC feature allows external processes, such as shell scripts or other programs, to send commands to a running PyRC instance. This enables powerful automation and remote control capabilities.
+
+- **How it works**: The main PyRC instance opens a local TCP socket (default port `61234`). When you use the `--send-raw` command-line argument, a new, temporary PyRC process acts as a client, connects to this socket, sends the specified command, and then exits. The running PyRC instance receives and processes this command as if it were typed directly into the client.
+- **Command-line usage**:
+
+  ```bash
+  # In one terminal, start PyRC:
+  python pyrc.py
+
+  # In a second terminal, send a command to the running instance:
+  python pyrc.py --send-raw "/msg #yourchannel Hello from a script!"
+  ```
+
+- **Benefits**:
+  - **Scripting**: Automate common IRC tasks or integrate PyRC into larger workflows.
+  - **Remote Control**: Send commands to a headless PyRC instance running on a server.
+  - **Non-interactive use**: Execute single commands without starting a full UI session.
+- **Configuration**: The IPC port can be configured in `config/pyterm_irc_config.ini` under the `[IPC]` section.

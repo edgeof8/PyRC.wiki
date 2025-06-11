@@ -1,4 +1,4 @@
-PyRC employs a centralized `StateManager` component to robustly manage all client state. This system is designed to be the single source of truth for connection details, session information, user preferences, and runtime data, ensuring consistency and reliability.
+PyRC employs a centralized `StateManager` component to robustly manage all client state. This system is designed to be the **single source of truth** for connection details, session information, user preferences, and runtime data, ensuring consistency and reliability across the entire application.
 
 Refer to the [Core Components](Core-Components.md) page for `StateManager`'s role in the broader architecture.
 
@@ -9,7 +9,7 @@ As highlighted in the `README.md` and architectural documents:
 - **Centralized Authority**: The `StateManager` is the _exclusive_ source of truth for all runtime state.
 - **Thread Safety**: All access and modifications to state are thread-safe, crucial for an asynchronous application.
 - **Persistence**: State is automatically persisted to disk (typically `state.json`) and restored on startup. This includes:
-  - Current connection details (server, port, SSL status, current nick).
+  - Current connection details (`ConnectionInfo` dataclass).
   - Authentication state (SASL/NickServ info).
   - Connection statistics (attempts, last error).
   - List of joined channels and their status.
@@ -41,7 +41,7 @@ The primary class responsible for all state operations.
 
 ### `ConnectionInfo` Dataclass
 
-A structured way to hold all details related to a specific server connection (server address, port, nick, channels, passwords, SASL details, etc.). This is typically stored under a key like `"connection_info"` within the state.
+A structured dataclass (`pyrc_core.state_manager.ConnectionInfo`) that holds all details related to a specific server connection (server address, port, nick, channels, passwords, SASL details, etc.). This object is the primary way connection-specific state is managed within the `StateManager`.
 
 ### `ConnectionState` Enum
 
@@ -61,15 +61,18 @@ An object dispatched to handlers when state changes, containing:
 ## How State is Used
 
 1.  **Initialization**: On startup, `StateManager` loads persisted state from `state.json`.
-2.  **Connection**:
-    - `ConnectionOrchestrator` and `IRCClient_Logic` update `ConnectionInfo` and `ConnectionState` via `StateManager` methods.
+2.  **Configuration vs. Runtime State**:
+    - `AppConfig` loads static server configurations from `pyterm_irc_config.ini` into `ServerConfig` objects.
+    - When a connection is initiated (e.g., via `/connect` or auto-connect), the relevant `ServerConfig` data is used to create a dynamic `ConnectionInfo` instance, which is then set in the `StateManager`. This `ConnectionInfo` is the live, mutable representation of the current connection's state.
+3.  **Connection Lifecycle**:
+    - `ConnectionOrchestrator` and `IRCClient_Logic` update `ConnectionInfo` and `ConnectionState` via `StateManager` methods throughout the connection process.
     - Validators ensure connection details are valid before attempting to connect.
     - Other components (like UI, scripts) listen for `ConnectionState` changes to react accordingly (e.g., update status bar, attempt auto-joins).
-3.  **Runtime Operations**:
+4.  **Runtime Operations**:
     - User commands (e.g., `/set`, `/ignore`) modify state through `StateManager`.
     - Scripts can read state (`self.api.get_client_state()`) and potentially modify it if the API allows.
     - UI components display information derived from the state (e.g., current nick, channel list).
-4.  **Persistence**:
+5.  **Persistence**:
     - `StateManager` automatically saves the entire state to `state.json` periodically or on significant changes (configurable).
     - The `/save` command can manually trigger a save.
     - On shutdown, `ClientShutdownCoordinator` ensures final state is saved.

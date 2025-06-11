@@ -13,6 +13,7 @@ PyRC/
 │   ├── app_config.py           # Centralized configuration management using configparser
 │   ├── context_manager.py      # Manages chat contexts (channels, queries, server)
 │   ├── event_manager.py        # Asynchronous event dispatching system
+│   ├── ipc_manager.py          # Manages the local IPC server for remote commands
 │   ├── network_handler.py      # Async IRC protocol handling using asyncio.StreamReader/Writer
 │   └── state_manager.py        # Thread-safe state management with persistence
 │
@@ -195,6 +196,7 @@ PyRC's core functionality is distributed across several key components, each res
 - **`network_handler.py`**: Handles asynchronous network I/O using `asyncio.StreamReader` and `StreamWriter` for sending and receiving raw IRC data.
 - **`state_manager.py`**: The single, thread-safe source of truth for all connection, session, and client-specific runtime state, with automatic persistence.
 - **`script_manager.py`**: Discovers, loads, and manages all user scripts, providing the bridge between the core client and custom extensions.
+- **`ipc_manager.py`**: Implements a local socket server that listens for commands sent from external processes. This enables the `--send-raw` CLI functionality and allows for scripting and remote control of a running PyRC instance.
 
 #### Client Implementation (`pyrc_core/client/`)
 

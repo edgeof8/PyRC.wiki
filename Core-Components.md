@@ -19,7 +19,7 @@ The `README.md` and existing architecture documents highlight several key compon
 
 2.  **`ConnectionOrchestrator`**:
 
-    - **Role**: Manages the entire lifecycle of a server connection.
+    - **Role**: Manages the entire lifecycle of a server connection, abstracting away complex connection details.
     - **Responsibilities**:
       - Establishing the TCP/SSL socket connection (via `NetworkHandler`).
       - Performing IRCv3 capability negotiation (coordinating with `CapNegotiator`).
@@ -28,7 +28,37 @@ The `README.md` and existing architecture documents highlight several key compon
       - Handling connection state transitions, error recovery, and timeouts for each phase.
     - _Found in_: `pyrc_core/client/connection_orchestrator.py`
 
-3.  **`NetworkHandler`**:
+3.  **`ClientShutdownCoordinator`**:
+
+    - **Role**: Ensures a graceful and orderly shutdown of all client components.
+    - **Responsibilities**:
+      - Signaling active asynchronous tasks to terminate.
+      - Disconnecting cleanly from the IRC server.
+      - Releasing UI resources (e.g., closing Curses).
+      - Unloading scripts and saving final state via `StateManager`.
+    - _Found in_: `pyrc_core/client/client_shutdown_coordinator.py`
+
+4.  **`ClientViewManager`**:
+
+    - **Role**: Manages UI-specific logic related to different views (e.g., single pane, split-screen) and active context switching.
+    - **Responsibilities**:
+      - Maintaining the state of available views.
+      - Tracking the currently focused context (channel, query, status window).
+      - Orchestrating UI updates when the active context changes.
+      - Handling user commands related to window navigation and view manipulation (e.g., `/split`, `/nextwindow`).
+    - _Found in_: `pyrc_core/client/client_view_manager.py`
+
+5.  **`IPCManager`**:
+
+    - **Role**: Manages the Inter-Process Communication (IPC) server for receiving remote commands.
+    - **Responsibilities**:
+      - Starting and stopping a local TCP socket server.
+      - Listening for incoming connections from external processes (e.g., `pyrc.py --send-raw`).
+      - Reading raw command strings from connected clients.
+      - Injecting received commands into the `CommandHandler` for processing.
+    - _Found in_: `pyrc_core/ipc_manager.py`
+
+6.  **`NetworkHandler`**:
 
     - **Role**: Handles all low-level asynchronous network I/O for the IRC protocol.
     - **Responsibilities**:
@@ -38,7 +68,7 @@ The `README.md` and existing architecture documents highlight several key compon
       - Passing complete lines to the `IRCProtocol` parser.
     - _Found in_: `pyrc_core/network_handler.py`
 
-4.  **`StateManager`**:
+7.  **`StateManager`**:
 
     - **Role**: The exclusive source of truth for all connection, session, and client-specific runtime state.
     - **Responsibilities**:
@@ -48,7 +78,7 @@ The `README.md` and existing architecture documents highlight several key compon
       - Notifying other components of state changes.
     - _Found in_: `pyrc_core/state_manager.py` (See also [State Management](State-Management.md))
 
-5.  **`EventManager`**:
+8.  **`EventManager`**:
 
     - **Role**: Manages the dispatching of events throughout the application, enabling loose coupling between components.
     - **Responsibilities**:
@@ -57,7 +87,7 @@ The `README.md` and existing architecture documents highlight several key compon
       - Preparing and formatting event data.
     - _Found in_: `pyrc_core/event_manager.py`
 
-6.  **`CommandHandler`**:
+9.  **`CommandHandler`**:
 
     - **Role**: Discovers, registers, and dispatches all built-in and script-defined commands.
     - **Responsibilities**:
@@ -67,7 +97,7 @@ The `README.md` and existing architecture documents highlight several key compon
       - Managing command aliases and help text.
     - _Found in_: `pyrc_core/commands/command_handler.py` (See also [Command System](Command-System.md))
 
-7.  **`UIManager` and UI Sub-components**:
+10. **`UIManager` and UI Sub-components**:
 
     - **Role**: Orchestrates the terminal-based user interface.
     - **Responsibilities (UIManager as orchestrator)**:
@@ -80,10 +110,11 @@ The `README.md` and existing architecture documents highlight several key compon
       - `SidebarPanelRenderer`: Renders the channel/user list.
       - `StatusBarRenderer`: Displays status information.
       - `InputLineRenderer`: Handles the input prompt and text entry.
-      - `ClientViewManager`: Manages different views (e.g., single pane, split-screen) and active context switching.
+      - `InputHandler`: Processes user input from the keyboard.
+      - `SafeCursesUtils`: Provides safe, utility functions for `curses` drawing operations.
     - _Found in_: `pyrc_core/ui/` and `pyrc_core/client/` (for some renderers and managers) (See also [UI System](UI-System.md))
 
-8.  **`ScriptManager`**:
+11. **`ScriptManager`**:
 
     - **Role**: Discovers, loads, manages, and unloads all user-provided Python scripts.
     - **Responsibilities**:
@@ -93,17 +124,7 @@ The `README.md` and existing architecture documents highlight several key compon
       - Handling script dependencies and dispatching events to script handlers.
     - _Found in_: `pyrc_core/script_manager.py` (See also [Scripting](Scripting.md) and [Script API Reference](Script-API-Reference.md))
 
-9.  **`ClientShutdownCoordinator`**:
-
-    - **Role**: Ensures a graceful and orderly shutdown of all client components.
-    - **Responsibilities**:
-      - Signaling active asynchronous tasks to terminate.
-      - Disconnecting cleanly from the IRC server.
-      - Releasing UI resources (e.g., closing Curses).
-      - Unloading scripts and saving final state via `StateManager`.
-    - _Found in_: `pyrc_core/client/client_shutdown_coordinator.py`
-
-10. **`AppConfig`**:
+12. **`AppConfig`**:
     - **Role**: Centralized management of all application and server settings.
     - **Responsibilities**:
       - Loading configuration from `config/pyterm_irc_config.ini`.

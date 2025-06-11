@@ -60,14 +60,12 @@ The following methods are available on the `self.api` object within your script.
 
   - `name`: The primary name of the command (without `/`).
   - `handler`: The function (or `async` coroutine) in your script that will handle this command. It will receive `args_str: str` as an argument.
-  - `help_text`: Either a simple string for basic help, or a dictionary for richer help, e.g., `{"usage": "/cmd <arg>", "description": "Does something.", "aliases": ["c"]}`. The `README.md` indicates the dictionary format is supported for richer help.
+  - `help_text`: Either a simple string for basic help, or a dictionary for richer help, e.g., `{"usage": "/cmd <arg>", "description": "Does something.", "examples": ["/cmd Alice", "/cmd"]}`. The `README.md` indicates the dictionary format is supported for richer help.
   - `aliases`: An optional list of alternative names for the command.
 
 - **`unregister_command(name: str)`**:
   Unregisters a previously registered command.
   - `name`: The primary name of the command to unregister.
-
-_(Note: The `README.md` also mentions `register_help_text` and `create_command_help`. Their exact signatures would need to be confirmed from source or more detailed API docs if this page needs to be exhaustive.)_
 
 ### Event Handling
 
@@ -100,13 +98,13 @@ _(Note: The `README.md` also mentions `register_help_text` and `create_command_h
   Returns the name of the currently active UI context (window).
 
 - **`get_context_messages(context_name: str, count: Optional[int] = None) -> List[str]`**:
-  Retrieves message history for a given context. (Signature assumed, may need verification).
+  Retrieves message history for a given context.
 
   - `context_name`: The name of the context.
   - `count`: Optional number of recent messages to retrieve.
 
 - **`get_client_state(key: str, default: Optional[Any] = None) -> Any`**:
-  Retrieves a value from the `StateManager`. (Signature assumed, may need verification).
+  Retrieves a value from the `StateManager`.
   - `key`: The state key.
   - `default`: Default value if key not found.
 
@@ -123,15 +121,11 @@ _(Note: The `README.md` also mentions `register_help_text` and `create_command_h
 - **`get_script_data_dir() -> str`**:
   Returns the absolute path to a dedicated data directory for the current script (e.g., `scripts/data/your_script_name/`). PyRC typically creates this directory if it doesn't exist. Useful for persistent script data.
 
-- **`request_data_file_path(filename: str) -> str`**:
-  (Mentioned in older contexts, may be superseded by `get_script_data_dir()`). Returns a path within the script's data directory.
-
 ### Trigger Management API (if `/on` system is script-accessible)
 
 - **`add_trigger(...)`**
 - **`remove_trigger(...)`**
 - **`list_triggers(...)`**
-  _(Signatures for these would need to be confirmed from `PythonTriggerAPI` or similar if scripts can directly manage persistent triggers.)_
 
 ## Available Script Events
 

@@ -8,35 +8,60 @@ PyRC is built with a highly modular, event-driven architecture designed for exte
 
 ```mermaid
 graph TD
-    subgraph "Application Entry (pyrc.py)"
-        A[main()] --> B(curses.wrapper)
-        B --> C[asyncio.run()]
+    subgraph Application Entry (pyrc.py)
+        A[main()] --> B{CLI Argument Check}
+        B -- headless/UI mode --> C(curses.wrapper)
+        B -- --send-raw --> D[IPC Client Call]
+        C --> E[asyncio.run(IRCClient_Logic.run_main_loop())]
     end
 
-    subgraph "Main Loop (IRCClient_Logic)"
-        C --> D{run_main_loop}
-        D -- creates & manages --> Task_Input[Input Task]
-        D -- creates & manages --> Task_Network[Network Task]
-        D -- on exit --> E[shutdown_coordinator.execute_shutdown()]
+    subgraph Main PyRC Instance
+        E --> F{IRCClient_Logic (Orchestrator)}
+        F -- Manages --> G[ConnectionOrchestrator]
+        F -- Manages --> H[ClientShutdownCoordinator]
+        F -- Manages --> I[ClientViewManager]
+        F -- Manages --> J[UIManager]
+        F -- Manages --> K[CommandHandler]
+        F -- Manages --> L[StateManager]
+        F -- Manages --> M[EventManager]
+        F -- Manages --> N[ScriptManager]
+        F -- Manages --> O[NetworkHandler]
+        F -- Manages --> P[IPCManager]
     end
 
-    subgraph "Connection Lifecycle (ConnectionOrchestrator)"
-        F[establish_connection]
-        F --> G[initialize_handlers]
-        F --> H[network_handler.start]
+    subgraph IPC Flow
+        D -- Connects to --> Q(Local TCP Socket)
+        Q -- Handled by --> P
+        P -- Injects Command --> K
     end
 
-    subgraph "UI & View (ClientViewManager & UIManager)"
-        I[switch_active_context]
-        J[UIManager]
-        I --> J
+    subgraph Connection Lifecycle
+        G -- Uses --> O
+        G -- Uses --> L
     end
 
-    D -- on /server, /connect --> F
-    Task_Input --> I
+    subgraph Command & Event Flow
+        K -- Sends via --> O
+        K -- Updates --> L
+        M -- Dispatches to --> N
+        M -- Dispatches to --> F
+        N -- Uses API --> F
+    end
 
-    E -- stops --> Task_Input
-    E -- stops --> Task_Network
+    subgraph UI & View Management
+        I -- Controls --> J
+        J -- Renders via --> R(Modular Renderers)
+    end
+
+    subgraph Shutdown Flow
+        I -- Stops --> G
+        I -- Stops --> O
+        I -- Stops --> Task_Input[Input Task]
+        I -- Stops --> Task_Network[Network Task]
+    end
+
+    style D fill:#f9f,stroke:#333,stroke-width:2px
+    style Q fill:#ccf,stroke:#333,stroke-width:2px
 ```
 
 ### Key Architectural Features
@@ -48,9 +73,9 @@ graph TD
 - **Efficient Resource Usage:** The single-threaded event loop model reduces context switching overhead and simplifies synchronization.
 - **Modern Python Features:** Leverages Python 3.9+ features like `asyncio.to_thread` for running blocking operations without blocking the event loop.
 
-#### Centralized State Management with `StateManager`
+#### Centralized State Management (`StateManager`)
 
-- The `StateManager` is the _exclusive_ source of truth for all connection, session, and client-specific runtime state.
+- The `StateManager` is the **exclusive source of truth** for all connection, session, and client-specific runtime state.
 - It provides thread-safe, persistent session state that includes:
   - Connection details (server, port, SSL status)
   - Authentication state (SASL/NickServ info)
@@ -59,21 +84,6 @@ graph TD
   - User preferences and client settings
   - Message history and scrollback positions
 - State is automatically persisted to disk and restored on startup.
-
-##### Example State Access:
-
-```python
-# Get current connection info
-conn_info = client.state_manager.get_connection_info()
-if conn_info:
-    print(f"Connected to {conn_info.server}:{conn_info.port}")
-
-# Subscribe to state changes
-def on_nick_change(change):
-    print(f"Nick changed from {change.old_value} to {change.new_value}")
-
-client.state_manager.register_change_handler("nick", on_nick_change)
-```
 
 #### Dynamic Command System
 
@@ -125,56 +135,12 @@ client.state_manager.register_change_handler("nick", on_nick_change)
 - The previously monolithic `UIManager` has been refactored into a set of specialized components: `CursesManager`, `WindowLayoutManager`, `MessagePanelRenderer`, `SidebarPanelRenderer`, `StatusBarRenderer`, `InputLineRenderer`, and `SafeCursesUtils`.
 - This decomposition significantly improves separation of concerns, making the UI system more modular, testable, and easier to extend. `UIManager` now acts as an orchestrator for these components.
 
-### Detailed Connection Flow
+### Inter-Process Communication (IPC) for Remote Commands
 
-The connection process in PyRC is orchestrated by the `ConnectionOrchestrator`, which ensures a robust and compliant connection to the IRC server.
+PyRC now includes a lightweight Inter-Process Communication (IPC) mechanism, enabling external command-line instances or scripts to send commands to a running PyRC client. This is achieved through a local TCP socket.
 
-1. **TCP/SSL Connection:** Initiated by the `NetworkHandler`.
-2. **CAP Negotiation:** The `CapNegotiator` handles IRCv3 capabilities, requesting and confirming features like `sasl`, `multi-prefix`, and `message-tags`.
-3. **SASL Authentication:** If configured and supported, the `SaslAuthenticator` performs secure authentication (e.g., SASL PLAIN).
-4. **NICK/USER Registration:** The `RegistrationHandler` sends the NICK and USER commands to formally register the client with the server.
-5. **Post-registration Actions:** After successful registration (receiving RPL_WELCOME), PyRC proceeds with auto-joining channels and other startup tasks.
+- **Main Instance (Server):** When a primary PyRC instance starts, the `IPCManager` component (initialized within `IRCClient_Logic`) opens a local TCP socket (default port `61234`). This socket acts as a command server, listening for incoming connections.
+- **CLI Caller (Client):** When `pyrc.py` is executed with the `--send-raw "<command>"` argument, it acts as a temporary IPC client. This client connects to the main instance's local socket, sends the raw command string, and then immediately exits.
+- **Command Execution:** The main PyRC instance receives the raw command via its IPC server. The `IPCManager` then decodes the command and injects it directly into the `CommandHandler` for processing, just as if the user had typed it interactively.
 
-### Component Interaction and Data Flow
-
-```mermaid
-graph LR
-    A[NetworkHandler] -->|Raw IRC Messages| B(IRC Protocol Parser)
-    B -->|Parsed Events| C[EventManager]
-    C -->|Dispatched Events| D[Script Handlers]
-    C -->|Dispatched Events| E[StateManager]
-    E -->|State Changes| F[UI Manager]
-    G[InputHandler] -->|User Commands| H[CommandHandler]
-    H -->|IRC Commands| A
-    H -->|State Updates| E
-    D -->|API Calls| A
-    D -->|API Calls| E
-```
-
-Data flows through PyRC via two main pathways:
-
-1. **Server → Client:**
-   - Raw IRC messages are received by `NetworkHandler`
-   - Parsed by `irc_protocol.py` into structured events
-   - Dispatched by `EventManager` to registered handlers
-   - Handlers may update `StateManager` or trigger UI updates
-2. **User → Server:**
-   - Input captured by `InputHandler`
-   - Processed by `CommandHandler`
-   - Results in IRC commands sent via `NetworkHandler`
-   - Or state updates via `StateManager`
-
-##### Example Event Handling:
-
-```python
-# Script event handler
-async def on_message(event_data):
-    if "hello" in event_data["message"].lower():
-        await api.send_message(
-            event_data["target"],
-            f"Hello {event_data['nick']}!"
-        )
-
-# Subscribe to PRIVMSG events
-api.subscribe_event("PRIVMSG", on_message)
-```
+This architecture provides a robust and efficient way to remotely control a running PyRC client, facilitating advanced scripting and integration workflows without requiring a full interactive session.

@@ -28,13 +28,13 @@ Commands are discovered dynamically from the `pyrc_core/commands/` directory.
 
 ### Command Execution Flow
 
-1.  **Input Capture**: User types command in input line
-2.  **Parsing**: CommandHandler splits command and arguments
-3.  **Resolution**: Finds matching command handler (Checks both core commands and script-registered commands)
+1.  **Input Capture**: User types command in input line (or command received via IPC).
+2.  **Parsing**: `CommandHandler` splits command and arguments.
+3.  **Resolution**: Finds matching command handler (Checks both core commands and script-registered commands).
 4.  **Execution**: Runs handler in appropriate context:
-    - Async handlers run directly in event loop
-    - Sync handlers run in thread pool
-5.  **Response**: Updates UI or sends IRC messages (All UI updates are thread-safe)
+    - Async handlers run directly in event loop.
+    - Sync handlers run in thread pool.
+5.  **Response**: Updates UI or sends IRC messages (All UI updates are thread-safe).
 
 **Note:** PyRC's command system is fully async-capable. Commands can be implemented as either synchronous or asynchronous functions.
 
