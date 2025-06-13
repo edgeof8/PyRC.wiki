@@ -1,21 +1,21 @@
-PyRC features a powerful and extensible Python scripting system, allowing users to customize and automate virtually every aspect of the client. Scripts can add new commands, respond to IRC events, interact with the UI, and manage client state.
+tIRC features a powerful and extensible Python scripting system, allowing users to customize and automate virtually every aspect of the client. Scripts can add new commands, respond to IRC events, interact with the UI, and manage client state.
 
 For a detailed list of API methods and events, refer to the [Script API Reference](Script-API-Reference.md) and the [API Documentation](API-Documentation.md).
 
 ## Overview
 
 - **Language**: Scripts are written in Python.
-- **Location**: Scripts are typically placed in the `scripts/` directory in PyRC's root or user configuration directory.
-- **Core Class**: Scripts usually inherit from `ScriptBase` (found in `pyrc_core/scripting/script_base.py`).
-- **API Access**: Scripts interact with PyRC through an instance of `ScriptAPIHandler`, commonly provided as `self.api`.
+- **Location**: Scripts are typically placed in the `scripts/` directory in tIRC's root or user configuration directory.
+- **Core Class**: Scripts usually inherit from `ScriptBase` (found in `tirc_core/scripting/script_base.py`).
+- **API Access**: Scripts interact with tIRC through an instance of `ScriptAPIHandler`, commonly provided as `self.api`.
 - **Discovery**: The `ScriptManager` discovers and loads scripts at startup.
 
 ## Script Structure
 
-A typical PyRC script has the following structure:
+A typical tIRC script has the following structure:
 
 ```python
-from pyrc_core.scripting.script_base import ScriptBase
+from tirc_core.scripting.script_base import ScriptBase
 from typing import Dict, Any # For type hinting event_data
 import os
 import json # Example for data persistence
@@ -99,7 +99,7 @@ class MyCustomScript(ScriptBase):
         message = event_data.get("message")
         target = event_data.get("target")
 
-        if message and "hello pyrc" in message.lower():
+        if message and "hello tirc" in message.lower():
             response_target = nick if not event_data.get("is_channel_msg") else target
             if response_target:
                 await self.api.send_message(
@@ -123,10 +123,10 @@ Example `script_metadata.json`:
 {
   "name": "My Custom Script",
   "version": "1.0.1",
-  "description": "An example script demonstrating PyRC scripting features.",
+  "description": "An example script demonstrating tIRC scripting features.",
   "author": "Your Name",
   "dependencies": [], // List of other script names this script depends on
-  "min_pyrc_version": "1.0.0", // Optional: Minimum PyRC version required
+  "min_tirc_version": "1.0.0", // Optional: Minimum tIRC version required
   "is_enabled_by_default": true // Optional: Whether the script is enabled by default
 }
 ```
@@ -159,7 +159,7 @@ Via the `ScriptAPIHandler` (`self.api`), scripts can:
   await self.api.add_message_to_context("Status", "My script is now active!", "info")
   ```
 - **Manage Persistent Data**: Scripts can save and load their own data using `self.get_script_data_dir()` to get a dedicated directory.
-- **Logging**: Use `self.api.log_info()`, `self.api.log_warning()`, `self.api.log_error()` for script-specific logging, which will be integrated into PyRC's main logging system.
+- **Logging**: Use `self.api.log_info()`, `self.api.log_warning()`, `self.api.log_error()` for script-specific logging, which will be integrated into tIRC's main logging system.
 
 ## Event Handling
 
@@ -168,11 +168,11 @@ Via the `ScriptAPIHandler` (`self.api`), scripts can:
 
 ## Best Practices
 
-- **Asynchronous Operations**: If your script performs I/O (network requests, file operations), use `async def` for your handlers and `await` the I/O calls to avoid blocking PyRC's main event loop.
+- **Asynchronous Operations**: If your script performs I/O (network requests, file operations), use `async def` for your handlers and `await` the I/O calls to avoid blocking tIRC's main event loop.
 - **Error Handling**: Wrap potentially failing operations in `try...except` blocks and use `self.api.log_error()` for reporting issues.
 - **Resource Management**: In the `unload` method, clean up any resources your script might be holding (e.g., open files, network connections, background tasks).
 - **Modularity**: Keep scripts focused on specific tasks. For complex functionality, consider breaking it into multiple smaller scripts or modules.
 - **Dependency Management**: If your script depends on others, declare them in `script_metadata.json`.
-- **Configuration**: For script-specific settings, consider allowing users to configure them via PyRC's `/set` command (if the API supports registering settings) or by reading from a dedicated section in `pyterm_irc_config.ini`.
+- **Configuration**: For script-specific settings, consider allowing users to configure them via tIRC's `/set` command (if the API supports registering settings) or by reading from a dedicated section in `tirc_config.ini`.
 
 For detailed API calls, event names, and data structures, always refer to the latest [Script API Reference](Script-API-Reference.md).

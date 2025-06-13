@@ -1,8 +1,8 @@
-PyRC employs a centralized `StateManager` component to robustly manage all client state. This system is designed to be the **single source of truth** for connection details, session information, user preferences, and runtime data, ensuring consistency and reliability across the entire application.
+tIRC employs a centralized `StateManager` component to robustly manage all client state. This system is designed to be the **single source of truth** for connection details, session information, user preferences, and runtime data, ensuring consistency and reliability across the entire application.
 
 Refer to the [Core Components](Core-Components.md) page for `StateManager`'s role in the broader architecture.
 
-## Key Features of PyRC's State Management
+## Key Features of tIRC's State Management
 
 As highlighted in the `README.md` and architectural documents:
 
@@ -41,7 +41,7 @@ The primary class responsible for all state operations.
 
 ### `ConnectionInfo` Dataclass
 
-A structured dataclass (`pyrc_core.state_manager.ConnectionInfo`) that holds all details related to a specific server connection (server address, port, nick, channels, passwords, SASL details, etc.). This object is the primary way connection-specific state is managed within the `StateManager`.
+A structured dataclass (`tirc_core.state_manager.ConnectionInfo`) that holds all details related to a specific server connection (server address, port, nick, channels, passwords, SASL details, etc.). This object is the primary way connection-specific state is managed within the `StateManager`.
 
 ### `ConnectionState` Enum
 
@@ -62,7 +62,7 @@ An object dispatched to handlers when state changes, containing:
 
 1.  **Initialization**: On startup, `StateManager` loads persisted state from `state.json`.
 2.  **Configuration vs. Runtime State**:
-    - `AppConfig` loads static server configurations from `pyterm_irc_config.ini` into `ServerConfig` objects.
+    - `AppConfig` loads static server configurations from `tirc_config.ini` into `ServerConfig` objects.
     - When a connection is initiated (e.g., via `/connect` or auto-connect), the relevant `ServerConfig` data is used to create a dynamic `ConnectionInfo` instance, which is then set in the `StateManager`. This `ConnectionInfo` is the live, mutable representation of the current connection's state.
 3.  **Connection Lifecycle**:
     - `ConnectionOrchestrator` and `IRCClient_Logic` update `ConnectionInfo` and `ConnectionState` via `StateManager` methods throughout the connection process.
@@ -107,4 +107,4 @@ An object dispatched to handlers when state changes, containing:
 - Subscribe to specific state changes rather than polling.
 - Remember `StateManager` methods are thread-safe.
 
-This centralized and robust state management system is key to PyRC's stability and ability to maintain session information across restarts.
+This centralized and robust state management system is key to tIRC's stability and ability to maintain session information across restarts.

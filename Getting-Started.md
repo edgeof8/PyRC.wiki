@@ -1,17 +1,17 @@
 ## Introduction
 
-PyRC is a modern, asynchronous IRC client built with Python, designed to be both powerful and extensible. This guide will help you get started with PyRC, from installation to your first connection.
+tIRC is a modern, asynchronous IRC client built with Python, designed to be both powerful and extensible. This guide will help you get started with tIRC, from installation to your first connection.
 
-> **Note:** PyRC requires Python 3.9 or higher.
+> **Note:** tIRC requires Python 3.9 or higher.
 
 ## Installation
 
-You can install PyRC using pip:
+You can install tIRC using pip:
 
 ```bash
 # Clone the repository
-git clone https://github.com/edgeof8/PyRC.git
-cd PyRC
+git clone https://github.com/edgeof8/tIRC.git
+cd tIRC
 
 # Create and activate a virtual environment
 python -m venv venv
@@ -26,7 +26,7 @@ pip install -e .
 
 ## Configuration
 
-PyRC looks for a configuration file at `~/.config/pyrc/config.ini` or you can specify a custom path using the `--config` flag.
+tIRC looks for a configuration file at `~/.config/tirc/config.ini` or you can specify a custom path using the `--config` flag.
 
 Here's a basic configuration example:
 
@@ -46,16 +46,16 @@ message_history = 1000
 
 [logging]
 level = INFO
-file = pyrc.log
+file = tirc.log
 ```
 
 ## First Steps
 
-Once you've installed and configured PyRC, you can start the client:
+Once you've installed and configured tIRC, you can start the client:
 
 ```bash
-# Start PyRC
-python -m pyrc_core
+# Start tIRC
+python -m tirc_core
 ```
 
 ### Basic Commands

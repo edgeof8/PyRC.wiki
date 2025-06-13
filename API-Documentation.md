@@ -1,6 +1,6 @@
 ## API Overview
 
-PyRC provides a comprehensive API for extending and customizing the IRC client. This reference documents the public interfaces available to developers.
+tIRC provides a comprehensive API for extending and customizing the IRC client. This reference documents the public interfaces available to developers.
 
 > **Note:** All API methods that perform I/O are asynchronous and should be awaited.
 
@@ -18,7 +18,7 @@ The main application class that orchestrates all components of the IRC client.
 
 ```python
 class IRCClient_Logic:
-    """Main application class for PyRC IRC client.
+    """Main application class for tIRC IRC client.
 
     This class serves as the central coordinator for all IRC client functionality,
     including network communication, user interface, and script management.
@@ -348,7 +348,7 @@ class EventManager:
 
 #### Common Event Types
 
-Here are some of the most commonly used events in the PyRC client:
+Here are some of the most commonly used events in the tIRC client:
 
 | Event Name                   | Description                                      | Data Structure                                                                                                                     |
 | ---------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -679,7 +679,7 @@ class ConnectionState(Enum):
 Here's how you can use the StateManager in your code:
 
 ```python
-from pyrc_core.state_manager import StateManager, StateChange
+from tirc_core.state_manager import StateManager, StateChange
 from enum import Enum
 from typing import Dict, Any, Optional
 import asyncio
@@ -740,7 +740,7 @@ state_manager.shutdown()
 You can create custom validators to ensure state values meet specific criteria:
 
 ```python
-from pyrc_core.state_manager import StateValidator
+from tirc_core.state_manager import StateValidator
 from typing import Any, Dict
 
 class UserPrefsValidator(StateValidator[Dict[str, Any]]):
@@ -819,7 +819,7 @@ class MyScript:
 
 ## Network API
 
-The Network API provides the core networking functionality for the PyRC IRC client, handling connections, message sending/receiving, and network state management.
+The Network API provides the core networking functionality for the tIRC IRC client, handling connections, message sending/receiving, and network state management.
 
 #### NetworkHandler
 
@@ -1129,11 +1129,11 @@ ui.shutdown()
 
 ## Command System API
 
-The Command System API provides a flexible way to extend PyRC's functionality through custom commands. Commands can be added by creating Python modules in the appropriate command category directory.
+The Command System API provides a flexible way to extend tIRC's functionality through custom commands. Commands can be added by creating Python modules in the appropriate command category directory.
 
 #### Command Structure
 
-Commands are defined in Python modules within the `pyrc_core/commands/` directory. Each command module should define a `COMMAND_DEFINITIONS` list containing one or more command definitions.
+Commands are defined in Python modules within the `tirc_core/commands/` directory. Each command module should define a `COMMAND_DEFINITIONS` list containing one or more command definitions.
 
 ##### Example Command Definition
 
@@ -1221,7 +1221,7 @@ To create a new command:
 1. Create a new Python file in the appropriate category directory
 2. Define your command using the `COMMAND_DEFINITIONS` list
 3. Implement the handler function with the signature: `async def handle_command(client: "IRCClient_Logic", args_str: str)`
-4. Restart PyRC or use `/rehash` to load the new command
+4. Restart tIRC or use `/rehash` to load the new command
 
 > ##### Command Handler Tips
 >
@@ -1232,16 +1232,16 @@ To create a new command:
 
 ## Scripting API
 
-Extend PyRC's functionality with custom Python scripts that can add commands, handle events, and interact with the IRC client's state.
+Extend tIRC's functionality with custom Python scripts that can add commands, handle events, and interact with the IRC client's state.
 
 > **Note:** Scripts must be placed in the `scripts/` directory and must include a `create_script(api)` function that returns an instance of your script class.
 
 ### Script Structure
 
-Here's the basic structure of a PyRC script:
+Here's the basic structure of a tIRC script:
 
 ```python
-from pyrc_core.scripting.script_base import ScriptBase
+from tirc_core.scripting.script_base import ScriptBase
 from typing import Dict, Any
 import json
 import os
@@ -1313,7 +1313,7 @@ Create a `script_metadata.json` file in your script's directory to provide infor
   "description": "A useful script that does something cool",
   "author": "Your Name",
   "dependencies": ["requests"],
-  "min_pyrc_version": "1.0.0",
+  "min_tirc_version": "1.0.0",
   "created_at": "2023-01-01T00:00:00",
   "updated_at": "2023-01-01T00:00:00",
   "tags": ["utility", "fun"],
@@ -1332,7 +1332,7 @@ Base class that all scripts must inherit from. Provides common functionality and
 - `get_script_dir()` - Get script's directory
 
 **ScriptAPIHandler**
-Provides access to PyRC's functionality. Available as `self.api` in scripts.
+Provides access to tIRC's functionality. Available as `self.api` in scripts.
 
 - `register_command()` - Add new commands
 - `subscribe_to_event()` - Listen for events
@@ -1349,7 +1349,7 @@ Provides access to PyRC's functionality. Available as `self.api` in scripts.
 
 #### Command Registration
 
-Register new commands that users can execute in PyRC:
+Register new commands that users can execute in tIRC:
 
 ```python
 def load(self):
@@ -1468,7 +1468,7 @@ Scripts can subscribe to a variety of events. The `event_data` dictionary passed
   - `event_data` keys: `attempt` (int), `max_attempts` (int).
 - **`CLIENT_MESSAGE_ADDED_TO_CONTEXT`**: Fired when any message is added to any context's buffer by `IRCClient_Logic.add_message`.
   - `event_data` keys: `context_name` (str), `text` (str - the full line added, including timestamp/prefix), `color_key_or_attr` (Any), `source_full_ident` (Optional[str]), `is_privmsg_or_notice` (bool).
-- **`CLIENT_NICK_CHANGED`**: Fired specifically when PyRC's own nickname successfully changes.
+- **`CLIENT_NICK_CHANGED`**: Fired specifically when tIRC's own nickname successfully changes.
   - `event_data` additional keys: `old_nick` (str), `new_nick` (str).
 - **`CLIENT_SHUTDOWN_FINAL`**: Fired just before application exit, _after_ `curses` UI is down (if UI was active).
 
@@ -1499,7 +1499,7 @@ Scripts can subscribe to a variety of events. The `event_data` dictionary passed
 
 ### Raw IRC Lines & Numerics
 
-- **`RAW_IRC_LINE`**: Fired for _every_ complete raw line received from the server _before_ PyRC's internal parsing.
+- **`RAW_IRC_LINE`**: Fired for _every_ complete raw line received from the server _before_ tIRC's internal parsing.
   - `event_data` keys: `raw_line` (str).
 - **`RAW_IRC_NUMERIC`**: Fired for all numeric replies from the server.
   - `event_data` keys: `numeric` (int), `source` (str - server name), `params_list` (List[str] - full parameters), `display_params_list` (List[str] - parameters with client nick removed if first), `trailing` (Optional[str]), `tags` (Dict[str, Any]).
@@ -1517,4 +1517,4 @@ self.api.subscribe_to_event("PRIVMSG", my_privmsg_handler)
 
 ---
 
-**Note**: This API reference is based on information available in `README.md` and related documentation. The exact method signatures, return types, and available events might have evolved. Always refer to the latest PyRC source code (especially `pyrc_core/scripting/script_api_handler.py`) for the most accurate and complete API details.
+**Note**: This API reference is based on information available in `README.md` and related documentation. The exact method signatures, return types, and available events might have evolved. Always refer to the latest tIRC source code (especially `tirc_core/scripting/script_api_handler.py`) for the most accurate and complete API details.

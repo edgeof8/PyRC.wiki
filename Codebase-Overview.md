@@ -1,14 +1,14 @@
 ## Codebase Overview
 
-PyRC's codebase is organized into a logical directory structure to promote modularity, maintainability, and clear separation of concerns.
+tIRC's codebase is organized into a logical directory structure to promote modularity, maintainability, and clear separation of concerns.
 
 ### Directory Structure
 
 ```
-PyRC/
-├── pyrc.py                     # Main application entry point and asyncio event loop setup
+tIRC/
+├── tirc.py                     # Main application entry point and asyncio event loop setup
 │
-├── pyrc_core/                  # Core application package
+├── tirc_core/                  # Core application package
 │   ├── __init__.py             # Package initialization
 │   ├── app_config.py           # Centralized configuration management using configparser
 │   ├── context_manager.py      # Manages chat contexts (channels, queries, server)
@@ -115,7 +115,7 @@ PyRC/
 │   │       ├── show_command.py        # /show
 │   │       └── trigger_command.py     # /trigger
 │   │
-│   ├── data/                   # Static data files for pyrc_core
+│   ├── data/                   # Static data files for tirc_core
 │   │   └── default_help/
 │   │       └── command_help.ini  # Fallback help texts for core commands
 │   │
@@ -176,8 +176,8 @@ PyRC/
 │   └── test_script.py          # General test script.
 │
 ├── config/                   # Directory for configuration files.
-│   ├── pyterm_irc_config.ini       # Main configuration file (user-edited)
-│   ├── pyterm_irc_config.ini.example # Example configuration file
+│   ├── tirc_config.ini       # Main configuration file (user-edited)
+│   ├── tirc_config.ini.example # Example configuration file
 │   └── triggers.json         # Stores persistent user-defined triggers (auto-generated)
 │
 ├── data/                     # Directory for static data files (e.g. script data).
@@ -186,9 +186,9 @@ PyRC/
 
 ### Key Components
 
-PyRC's core functionality is distributed across several key components, each responsible for a specific aspect of the client's operation:
+tIRC's core functionality is distributed across several key components, each responsible for a specific aspect of the client's operation:
 
-#### Core Application Modules (`pyrc_core/`)
+#### Core Application Modules (`tirc_core/`)
 
 - **`app_config.py`**: Centralized management of all application and server settings.
 - **`context_manager.py`**: Manages various chat contexts (channels, private queries, server status window).
@@ -196,9 +196,9 @@ PyRC's core functionality is distributed across several key components, each res
 - **`network_handler.py`**: Handles asynchronous network I/O using `asyncio.StreamReader` and `StreamWriter` for sending and receiving raw IRC data.
 - **`state_manager.py`**: The single, thread-safe source of truth for all connection, session, and client-specific runtime state, with automatic persistence.
 - **`script_manager.py`**: Discovers, loads, and manages all user scripts, providing the bridge between the core client and custom extensions.
-- **`ipc_manager.py`**: Implements a local socket server that listens for commands sent from external processes. This enables the `--send-raw` CLI functionality and allows for scripting and remote control of a running PyRC instance.
+- **`ipc_manager.py`**: Implements a local socket server that listens for commands sent from external processes. This enables the `--send-raw` CLI functionality and allows for scripting and remote control of a running tIRC instance.
 
-#### Client Implementation (`pyrc_core/client/`)
+#### Client Implementation (`tirc_core/client/`)
 
 - **`irc_client_logic.py`**: The main application logic, acting as a high-level orchestrator for various manager and coordinator components. It manages the primary asyncio event loop and delegates specialized tasks.
 - **`connection_orchestrator.py`**: Manages the entire lifecycle of server connections, coordinating CAP negotiation (`CapNegotiator`), SASL authentication (`SaslAuthenticator`), and NICK/USER registration (`RegistrationHandler`).
@@ -208,24 +208,24 @@ PyRC's core functionality is distributed across several key components, each res
 - **`input_handler.py`**: Processes user input, translating key presses into commands or messages.
 - **`state_change_ui_handler.py`**: Responsible for updating the User Interface in response to changes in the application state.
 
-#### Command System (`pyrc_core/commands/`)
+#### Command System (`tirc_core/commands/`)
 
 - **`command_handler.py`**: Discovers, registers, and dispatches all built-in and script-defined commands.
 - **Subdirectories (e.g., `channel/`, `server/`, `dcc/`, `ui/`, `user/`, `utility/`)**: Contain individual Python modules implementing specific command categories. Commands are dynamically loaded from these directories.
 
-#### DCC (Direct Client-to-Client) (`pyrc_core/dcc/`)
+#### DCC (Direct Client-to-Client) (`tirc_core/dcc/`)
 
 - **`dcc_manager.py`**: Orchestrates all DCC send and receive operations.
 - **`dcc_ctcp_handler.py`**: Handles incoming DCC CTCP requests.
 - **`dcc_send_manager.py`** & **`dcc_receive_manager.py`**: Manage outgoing and incoming file transfers, respectively.
 - **`dcc_security.py`**: Provides filename sanitization and path validation for safe transfers.
 
-#### Scripting Engine (`pyrc_core/scripting/`)
+#### Scripting Engine (`tirc_core/scripting/`)
 
 - **`script_api_handler.py`**: Provides the API object (`self.api`) that scripts use to interact with the client.
 - **`python_trigger_api.py`**: Implements the API for the `/on <event> PY <code>` trigger action.
 
-#### IRC Protocol Logic (`pyrc_core/irc/`)
+#### IRC Protocol Logic (`tirc_core/irc/`)
 
 - **`irc_message.py`**: Parses raw IRC lines into structured message objects.
 - **`irc_protocol.py`**: The main dispatcher for incoming server messages, directing them to appropriate handlers.
@@ -234,7 +234,7 @@ PyRC's core functionality is distributed across several key components, each res
 - **`registration_handler.py`**: Manages the NICK/USER registration sequence.
 - **`handlers/`**: Contains specific handlers for various IRC commands and numeric replies (e.g., `PRIVMSG`, `JOIN`, `RPL_WELCOME`).
 
-#### UI System (`pyrc_core/ui/`)
+#### UI System (`tirc_core/ui/`)
 
 - **`ui_manager.py`**: Coordinates all UI components and refresh cycles.
 - **`curses_manager.py`**: Manages low-level `curses` initialization, teardown, and basic terminal interactions.
@@ -242,6 +242,6 @@ PyRC's core functionality is distributed across several key components, each res
 - **`message_panel_renderer.py`**, **`sidebar_panel_renderer.py`**, **`status_bar_renderer.py`**, **`input_line_renderer.py`**: Dedicated components for rendering specific parts of the terminal UI.
 - **`curses_utils.py`**: Provides safe, utility functions for `curses` drawing operations.
 
-#### Logging (`pyrc_core/logging/`)
+#### Logging (`tirc_core/logging/`)
 
 - **`channel_logger.py`**: Manages per-channel and status window log files, ensuring message history is persisted.

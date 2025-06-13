@@ -6,7 +6,7 @@
 /command_name [arguments] [--option=value]
 ```
 
-Commands are discovered dynamically from the `pyrc_core/commands/` directory.
+Commands are discovered dynamically from the `tirc_core/commands/` directory.
 
 ### Core Command Categories
 
@@ -36,14 +36,14 @@ Commands are discovered dynamically from the `pyrc_core/commands/` directory.
     - Sync handlers run in thread pool.
 5.  **Response**: Updates UI or sends IRC messages (All UI updates are thread-safe).
 
-**Note:** PyRC's command system is fully async-capable. Commands can be implemented as either synchronous or asynchronous functions.
+**Note:** tIRC's command system is fully async-capable. Commands can be implemented as either synchronous or asynchronous functions.
 
 ### Command Module Structure
 
 ```python
-# Example command module (pyrc_core/commands/channel/join_command.py)
+# Example command module (tirc_core/commands/channel/join_command.py)
 from typing import Optional
-from pyrc_core.commands.command_handler import CommandDefinition
+from tirc_core.commands.command_handler import CommandDefinition
 
 COMMAND_DEFINITIONS = [
     CommandDefinition(

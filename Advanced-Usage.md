@@ -1,8 +1,8 @@
-This page delves into more advanced configuration options, operational modes, and features of PyRC, allowing power users to tailor the client to their specific needs.
+This page delves into more advanced configuration options, operational modes, and features of tIRC, allowing power users to tailor the client to their specific needs.
 
-## Detailed Configuration (`pyterm_irc_config.ini`)
+## Detailed Configuration (`tirc_config.ini`)
 
-PyRC uses `config/pyterm_irc_config.ini` for its primary configuration. While a basic setup is covered in the [Quick Start](Quick-Start.md) guide, this file offers many more options for fine-tuning. The `README.md` highlights several key sections:
+tIRC uses `config/tirc_config.ini` for its primary configuration. While a basic setup is covered in the [Quick Start](Quick-Start.md) guide, this file offers many more options for fine-tuning. The `README.md` highlights several key sections:
 
 - **`[Server.YourServerName]`**: Define multiple server profiles.
 
@@ -22,7 +22,7 @@ PyRC uses `config/pyterm_irc_config.ini` for its primary configuration. While a 
 - **`[Logging]`**:
 
   - `log_enabled`: Master switch for logging.
-  - `log_file`: Path to the main application log (e.g., `logs/pyrc_core.log`).
+  - `log_file`: Path to the main application log (e.g., `logs/tirc_core.log`).
   - `log_level`: Logging verbosity (e.g., `INFO`, `DEBUG`).
   - Rotation settings (e.g., `log_max_bytes`, `log_backup_count`).
   - `channel_log_enabled`: Enable/disable per-channel logging.
@@ -57,30 +57,30 @@ PyRC uses `config/pyterm_irc_config.ini` for its primary configuration. While a 
 
 ### In-Client Configuration Management
 
-You can manage some configuration settings directly within PyRC:
+You can manage some configuration settings directly within tIRC:
 
 - `/set [<section.key> [<value>]]`: View or modify settings.
-- `/rehash`: Reloads the configuration from `pyterm_irc_config.ini`.
-- `/save`: Saves the current (potentially modified) client configuration back to `pyterm_irc_config.ini`.
+- `/rehash`: Reloads the configuration from `tirc_config.ini`.
+- `/save`: Saves the current (potentially modified) client configuration back to `tirc_config.ini`.
 
 ## Command-Line Overrides
 
-When launching PyRC, you can override certain settings or specify connection parameters directly. These typically create a temporary "CommandLine" server configuration.
+When launching tIRC, you can override certain settings or specify connection parameters directly. These typically create a temporary "CommandLine" server configuration.
 The `README.md` mentions:
 
 ```bash
-python pyrc.py [--server <server>] [--port <port>] [--nick <nick>] [--channel <#channel>] [--ssl] [--password <server_pass>] [--nickserv-password <pass>] [--headless] [--disable-script <script_name>]
+python tirc.py [--server <server>] [--port <port>] [--nick <nick>] [--channel <#channel>] [--ssl] [--password <server_pass>] [--nickserv-password <pass>] [--headless] [--disable-script <script_name>]
 ```
 
-This allows for quick connections without editing the configuration file or for scripting PyRC's launch.
+This allows for quick connections without editing the configuration file or for scripting tIRC's launch.
 
 ## Headless Mode
 
-PyRC can run without its terminal UI, which is ideal for bots, automated testing, or AI integrations.
+tIRC can run without its terminal UI, which is ideal for bots, automated testing, or AI integrations.
 
 - **Activation**: Use the `--headless` flag when launching:
   ```bash
-  python pyrc.py --headless --connect irc.libera.chat
+  python tirc.py --headless --connect irc.libera.chat
   ```
 - **Functionality**: In headless mode:
   - The core logic, including network handling, event management, and state management, runs as usual.
@@ -89,12 +89,12 @@ PyRC can run without its terminal UI, which is ideal for bots, automated testing
   - All operations are managed by the `asyncio` event loop.
 - **Use Cases**:
   - Running automated IRC bots.
-  - Integrating PyRC's IRC capabilities into other applications.
+  - Integrating tIRC's IRC capabilities into other applications.
   - Performing automated tests of client features and scripts (see `scripts/test_headless.py` for examples).
 
 ## Advanced Command Usage
 
-Beyond basic commands, PyRC's command system supports:
+Beyond basic commands, tIRC's command system supports:
 
 - **Aliases**: Many commands have shorter aliases (e.g., `/j` for `/join`). Check `/help <command>`.
 - **Context Awareness**: Some commands operate on the currently active window/context by default.
@@ -103,7 +103,7 @@ Beyond basic commands, PyRC's command system supports:
 
 ## Scripting for Automation and Custom Features
 
-PyRC's Python scripting system is a powerful way to extend its functionality.
+tIRC's Python scripting system is a powerful way to extend its functionality.
 
 - Write custom scripts to automate tasks, add new commands, or react to IRC events in unique ways.
 - Scripts have access to a rich `ScriptAPIHandler` for interacting with the client.
@@ -113,28 +113,28 @@ PyRC's Python scripting system is a powerful way to extend its functionality.
 
 Direct Client-to-Client (DCC) allows for direct file transfers and chats between users.
 
-- PyRC supports `DCC SEND` and `DCC GET`, including passive (reverse) offers.
-- Configure DCC behavior extensively via the `[DCC]` section in `pyterm_irc_config.ini`.
+- tIRC supports `DCC SEND` and `DCC GET`, including passive (reverse) offers.
+- Configure DCC behavior extensively via the `[DCC]` section in `tirc_config.ini`.
 - Use commands like `/dcc send`, `/dcc get`, `/dcc list`, etc.
 - For a full guide on DCC features and commands, refer to [DCC Support](DCC.md).
 
 ## Inter-Process Communication (IPC) for Scripting and Remote Control
 
-PyRC's new IPC feature allows external processes, such as shell scripts or other programs, to send commands to a running PyRC instance. This enables powerful automation and remote control capabilities.
+tIRC's new IPC feature allows external processes, such as shell scripts or other programs, to send commands to a running tIRC instance. This enables powerful automation and remote control capabilities.
 
-- **How it works**: The main PyRC instance opens a local TCP socket (default port `61234`). When you use the `--send-raw` command-line argument, a new, temporary PyRC process acts as a client, connects to this socket, sends the specified command, and then exits. The running PyRC instance receives and processes this command as if it were typed directly into the client.
+- **How it works**: The main tIRC instance opens a local TCP socket (default port `61234`). When you use the `--send-raw` command-line argument, a new, temporary tIRC process acts as a client, connects to this socket, sends the specified command, and then exits. The running tIRC instance receives and processes this command as if it were typed directly into the client.
 - **Command-line usage**:
 
   ```bash
-  # In one terminal, start PyRC:
-  python pyrc.py
+  # In one terminal, start tIRC:
+  python tirc.py
 
   # In a second terminal, send a command to the running instance:
-  python pyrc.py --send-raw "/msg #yourchannel Hello from a script!"
+  python tirc.py --send-raw "/msg #yourchannel Hello from a script!"
   ```
 
 - **Benefits**:
-  - **Scripting**: Automate common IRC tasks or integrate PyRC into larger workflows.
-  - **Remote Control**: Send commands to a headless PyRC instance running on a server.
+  - **Scripting**: Automate common IRC tasks or integrate tIRC into larger workflows.
+  - **Remote Control**: Send commands to a headless tIRC instance running on a server.
   - **Non-interactive use**: Execute single commands without starting a full UI session.
-- **Configuration**: The IPC port can be configured in `config/pyterm_irc_config.ini` under the `[IPC]` section.
+- **Configuration**: The IPC port can be configured in `config/tirc_config.ini` under the `[IPC]` section.

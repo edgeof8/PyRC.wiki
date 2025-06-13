@@ -1,6 +1,6 @@
-This page provides a reference for the `ScriptAPIHandler` object, which is exposed to PyRC scripts as `self.api`. This API is the primary way scripts interact with the PyRC client, send commands, handle events, and access client information.
+This page provides a reference for the `ScriptAPIHandler` object, which is exposed to tIRC scripts as `self.api`. This API is the primary way scripts interact with the tIRC client, send commands, handle events, and access client information.
 
-For a general guide on writing scripts, see [Scripting PyRC](Scripting.md).
+For a general guide on writing scripts, see [Scripting tIRC](Scripting.md).
 
 ## `ScriptAPIHandler` Methods
 
@@ -119,7 +119,7 @@ The following methods are available on the `self.api` object within your script.
   Returns the absolute path to the directory where the current script file is located. Useful for loading script-specific resources.
 
 - **`get_script_data_dir() -> str`**:
-  Returns the absolute path to a dedicated data directory for the current script (e.g., `scripts/data/your_script_name/`). PyRC typically creates this directory if it doesn't exist. Useful for persistent script data.
+  Returns the absolute path to a dedicated data directory for the current script (e.g., `scripts/data/your_script_name/`). tIRC typically creates this directory if it doesn't exist. Useful for persistent script data.
 
 ### Trigger Management API (if `/on` system is script-accessible)
 
@@ -157,7 +157,7 @@ Scripts can subscribe to a variety of events. The `event_data` dictionary passed
   - `event_data` keys: `attempt` (int), `max_attempts` (int).
 - **`CLIENT_MESSAGE_ADDED_TO_CONTEXT`**: Fired when any message is added to any context's buffer by `IRCClient_Logic.add_message`.
   - `event_data` keys: `context_name` (str), `text` (str - the full line added, including timestamp/prefix), `color_key_or_attr` (Any), `source_full_ident` (Optional[str]), `is_privmsg_or_notice` (bool).
-- **`CLIENT_NICK_CHANGED`**: Fired specifically when PyRC's own nickname successfully changes.
+- **`CLIENT_NICK_CHANGED`**: Fired specifically when tIRC's own nickname successfully changes.
   - `event_data` additional keys: `old_nick` (str), `new_nick` (str).
 - **`CLIENT_SHUTDOWN_FINAL`**: Fired just before application exit, _after_ `curses` UI is down (if UI was active).
 
@@ -188,7 +188,7 @@ Scripts can subscribe to a variety of events. The `event_data` dictionary passed
 
 ### Raw IRC Lines & Numerics
 
-- **`RAW_IRC_LINE`**: Fired for _every_ complete raw line received from the server _before_ PyRC's internal parsing.
+- **`RAW_IRC_LINE`**: Fired for _every_ complete raw line received from the server _before_ tIRC's internal parsing.
   - `event_data` keys: `raw_line` (str).
 - **`RAW_IRC_NUMERIC`**: Fired for all numeric replies from the server.
   - `event_data` keys: `numeric` (int), `source` (str - server name), `params_list` (List[str] - full parameters), `display_params_list` (List[str] - parameters with client nick removed if first), `trailing` (Optional[str]), `tags` (Dict[str, Any]).
@@ -206,4 +206,4 @@ self.api.subscribe_to_event("PRIVMSG", my_privmsg_handler)
 
 ---
 
-**Note**: This API reference is based on information available in `README.md` and related documentation. The exact method signatures, return types, and available events might have evolved. Always refer to the latest PyRC source code (especially `pyrc_core/scripting/script_api_handler.py`) for the most accurate and complete API details.
+**Note**: This API reference is based on information available in `README.md` and related documentation. The exact method signatures, return types, and available events might have evolved. Always refer to the latest tIRC source code (especially `tirc_core/scripting/script_api_handler.py`) for the most accurate and complete API details.

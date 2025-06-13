@@ -1,4 +1,4 @@
-This page details the steps to build PyRC from its source code. This is useful if you want to create distributable packages or test specific build configurations.
+This page details the steps to build tIRC from its source code. This is useful if you want to create distributable packages or test specific build configurations.
 
 ## Prerequisites
 
@@ -29,7 +29,7 @@ The `README.md` indicates a `build.py` script is used for the build process.
     ```
 
 2.  **Run the Build Script**:
-    From the root directory of the PyRC project, execute the build script:
+    From the root directory of the tIRC project, execute the build script:
 
     ```bash
     python build.py
@@ -46,14 +46,14 @@ According to the `README.md`, the build process will output artifacts to the `di
 
 - **Python Package**:
 
-  - `pyrc-X.Y.Z.tar.gz` (source distribution)
-  - `pyrc-X.Y.Z-py3-none-any.whl` (wheel)
+  - `tirc-X.Y.Z.tar.gz` (source distribution)
+  - `tirc-X.Y.Z-py3-none-any.whl` (wheel)
     _(Replace X.Y.Z with the actual version number)_
 
 - **Standalone Executable** (for the platform the build was run on):
-  - Windows: `pyrc-X.Y.Z-win64.exe`
-  - Linux: `pyrc-X.Y.Z-linux`
-  - macOS: `pyrc-X.Y.Z-macos`
+  - Windows: `tirc-X.Y.Z-win64.exe`
+  - Linux: `tirc-X.Y.Z-linux`
+  - macOS: `tirc-X.Y.Z-macos`
 
 ## Testing the Build
 

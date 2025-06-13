@@ -15,12 +15,12 @@ A modern, extensible IRC client built with Python
 
 #### Getting Started
 
-New to PyRC? Begin with our quick start guide to get up and running in minutes.
+New to tIRC? Begin with our quick start guide to get up and running in minutes.
 [Read Guide](Quick-Start.md)
 
 #### Advanced Usage
 
-Unlock PyRC's full potential with advanced configurations and features.
+Unlock tIRC's full potential with advanced configurations and features.
 [Learn More](Advanced-Usage.md)
 
 #### Development
@@ -30,7 +30,7 @@ Set up your development environment and contribute to the project.
 
 #### API Reference
 
-Complete documentation of PyRC's extensibility APIs.
+Complete documentation of tIRC's extensibility APIs.
 [API Docs](API-Documentation.md)
 
 #### Command System
@@ -40,12 +40,12 @@ Explore the built-in command set and how to extend it.
 
 #### Scripting
 
-Learn how to customize PyRC with Python scripts.
+Learn how to customize tIRC with Python scripts.
 [Scripting Docs](Scripting.md)
 
 #### State Management
 
-Understand how PyRC manages and persists its state.
+Understand how tIRC manages and persists its state.
 [State Docs](State-Management.md)
 
 ### Quick Install
@@ -53,25 +53,25 @@ Understand how PyRC manages and persists its state.
 #### Stable Release:
 
 ```
-pip install pyrc
+pip install tirc
 ```
 
 #### Specific Version:
 
 ```
-pip install pyrc==1.0.0
+pip install tirc==1.0.0
 ```
 
 #### Upgrade Existing:
 
 ```
-pip install --upgrade pyrc
+pip install --upgrade tirc
 ```
 
 #### From Source:
 
 ```
-pip install git+https://github.com/edgeof8/PyRC.git
+pip install git+https://github.com/edgeof8/tIRC.git
 ```
 
 #### Requirements:

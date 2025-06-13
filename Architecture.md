@@ -1,21 +1,21 @@
 ## Architecture Overview
 
-PyRC is built with a highly modular, event-driven architecture designed for extensibility, maintainability, and high performance, leveraging Python's `asyncio` framework for all I/O operations.
+tIRC is built with a highly modular, event-driven architecture designed for extensibility, maintainability, and high performance, leveraging Python's `asyncio` framework for all I/O operations.
 
-**Design Philosophy:** PyRC adheres to the principle of separation of concerns, with clear boundaries between components. A strong emphasis is placed on asynchronous operations, thread-safe state management, and a robust event dispatching system to ensure responsiveness and stability.
+**Design Philosophy:** tIRC adheres to the principle of separation of concerns, with clear boundaries between components. A strong emphasis is placed on asynchronous operations, thread-safe state management, and a robust event dispatching system to ensure responsiveness and stability.
 
 ### Overall Architecture Diagram
 
 ```mermaid
 graph TD
-    subgraph Application Entry (pyrc.py)
+    subgraph Application Entry (tirc.py)
         A[main()] --> B{CLI Argument Check}
         B -- headless/UI mode --> C(curses.wrapper)
         B -- --send-raw --> D[IPC Client Call]
         C --> E[asyncio.run(IRCClient_Logic.run_main_loop())]
     end
 
-    subgraph Main PyRC Instance
+    subgraph Main tIRC Instance
         E --> F{IRCClient_Logic (Orchestrator)}
         F -- Manages --> G[ConnectionOrchestrator]
         F -- Manages --> H[ClientShutdownCoordinator]
@@ -109,7 +109,7 @@ graph TD
 
 #### Decoupled Shutdown Logic (`ClientShutdownCoordinator`)
 
-- The `ClientShutdownCoordinator` was introduced to provide a dedicated and centralized mechanism for gracefully shutting down all parts of the PyRC client.
+- The `ClientShutdownCoordinator` was introduced to provide a dedicated and centralized mechanism for gracefully shutting down all parts of the tIRC client.
 - Previously, shutdown logic was dispersed, notably within `IRCClient_Logic`'s main loop's `finally` block and other areas. This new coordinator encapsulates all shutdown responsibilities.
 - Its primary role is to ensure an orderly and complete termination sequence, which includes:
   - Signaling all active asynchronous tasks (like network loops and input handlers) to terminate.
@@ -122,7 +122,7 @@ graph TD
 #### Isolated View Management (`ClientViewManager`)
 
 - The `ClientViewManager` is a new component designed to isolate and manage UI-specific logic related to different views and context switching.
-- Responsibilities previously handled by `UIManager` or directly within `IRCClient_Logic`, such as managing split-screen layouts, determining which chat window (context) is currently active, and handling events like `ACTIVE_CONTEXT_CHANGED`, are now delegated to this manager.
+- Responsibilities previously handled by `UIManager` or directly within `IRCClient_Logic`, suchs as managing split-screen layouts, determining which chat window (context) is currently active, and handling events like `ACTIVE_CONTEXT_CHANGED`, are now delegated to this manager.
 - Key functions include:
   - Maintaining the state of available views (e.g., single pane, top/bottom split).
   - Tracking the currently focused context (e.g., a specific channel, a query window, or the status window).
@@ -137,10 +137,10 @@ graph TD
 
 ### Inter-Process Communication (IPC) for Remote Commands
 
-PyRC now includes a lightweight Inter-Process Communication (IPC) mechanism, enabling external command-line instances or scripts to send commands to a running PyRC client. This is achieved through a local TCP socket.
+tIRC now includes a lightweight Inter-Process Communication (IPC) mechanism, enabling external command-line instances or scripts to send commands to a running tIRC client. This is achieved through a local TCP socket.
 
-- **Main Instance (Server):** When a primary PyRC instance starts, the `IPCManager` component (initialized within `IRCClient_Logic`) opens a local TCP socket (default port `61234`). This socket acts as a command server, listening for incoming connections.
-- **CLI Caller (Client):** When `pyrc.py` is executed with the `--send-raw "<command>"` argument, it acts as a temporary IPC client. This client connects to the main instance's local socket, sends the raw command string, and then immediately exits.
-- **Command Execution:** The main PyRC instance receives the raw command via its IPC server. The `IPCManager` then decodes the command and injects it directly into the `CommandHandler` for processing, just as if the user had typed it interactively.
+- **Main Instance (Server):** When a primary tIRC instance starts, the `IPCManager` component (initialized within `IRCClient_Logic`) opens a local TCP socket (default port `61234`). This socket acts as a command server, listening for incoming connections.
+- **CLI Caller (Client):** When `tirc.py` is executed with the `--send-raw "<command>"` argument, it acts as a temporary IPC client. This client connects to the main instance's local socket, sends the raw command string, and then immediately exits.
+- **Command Execution:** The main tIRC instance receives the raw command via its IPC server. The `IPCManager` then decodes the command and injects it directly into the `CommandHandler` for processing, just as if the user had typed it interactively.
 
-This architecture provides a robust and efficient way to remotely control a running PyRC client, facilitating advanced scripting and integration workflows without requiring a full interactive session.
+This architecture provides a robust and efficient way to remotely control a running tIRC client, facilitating advanced scripting and integration workflows without requiring a full interactive session.

@@ -1,6 +1,6 @@
-We welcome contributions to PyRC! Whether you're a seasoned developer or just starting, there are many ways to get involved.
+We welcome contributions to tIRC! Whether you're a seasoned developer or just starting, there are many ways to get involved.
 
-**Open Source Spirit:** PyRC is an open-source project, and we encourage community participation.
+**Open Source Spirit:** tIRC is an open-source project, and we encourage community participation.
 
 ### How to Contribute
 
@@ -8,7 +8,7 @@ We welcome contributions to PyRC! Whether you're a seasoned developer or just st
 - **Suggest Enhancements:** Have a great idea? Submit a feature request.
 - **Submit Code:** Fix bugs, implement features, or improve documentation via pull requests.
 - **Write Documentation:** Help improve docs with examples and clarifications.
-- **Spread the Word:** Tell others about PyRC.
+- **Spread the Word:** Tell others about tIRC.
 
 ### Code Style
 

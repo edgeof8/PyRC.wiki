@@ -1,4 +1,4 @@
-This guide outlines the steps to set up a local development environment for PyRC, enabling you to contribute to the project, test changes, or run a development version.
+This guide outlines the steps to set up a local development environment for tIRC, enabling you to contribute to the project, test changes, or run a development version.
 
 ## Prerequisites
 
@@ -13,35 +13,35 @@ On Windows, you will also need `windows-curses`. This is typically handled by in
 ## Setting Up the Environment
 
 1.  **Clone the Repository**:
-    First, clone the PyRC repository from GitHub to your local machine:
+    First, clone the tIRC repository from GitHub to your local machine:
 
     ```bash
-    git clone https://github.com/edgeof8/PyRC.git
-    cd PyRC
+    git clone https://github.com/edgeof8/tIRC.git
+    cd tIRC
     ```
 
 2.  **Create and Activate a Virtual Environment**:
     It's highly recommended to use a virtual environment to manage project dependencies and avoid conflicts with global Python packages.
 
-    Navigate into the cloned `PyRC` directory and run:
+        Navigate into the cloned `tIRC` directory and run:
 
-    ```bash
-    python -m venv venv
-    ```
+        ```bash
+        python -m venv venv
+        ```
 
-    This command creates a new directory named `venv` containing the virtual environment.
+        This command creates a new directory named `venv` containing the virtual environment.
 
-    Next, activate the virtual environment:
+        Next, activate the virtual environment:
 
-    - **On Linux/macOS**:
-      ```bash
-      source venv/bin/activate
-      ```
-    - **On Windows (Command Prompt/PowerShell)**:
-      `bash
-venv\Scripts\activate
-`
-      Your command prompt should change to indicate that the virtual environment is active (e.g., `(venv) C:\path\to\PyRC>`).
+        - **On Linux/macOS**:
+          ```bash
+          source venv/bin/activate
+          ```
+        - **On Windows (Command Prompt/PowerShell)**:
+          `bash
+
+    venv\Scripts\activate
+    `      Your command prompt should change to indicate that the virtual environment is active (e.g.,`(venv) C:\path\to\tIRC>`).
 
 3.  **Install Dependencies**:
     With the virtual environment activated, install the required dependencies, including development tools:
@@ -56,34 +56,34 @@ venv\Scripts\activate
     pip install -r requirements-dev.txt
     ```
 
-    This will install PyRC's core dependencies and any tools needed for development, such as linters, formatters, or testing frameworks.
+    This will install tIRC's core dependencies and any tools needed for development, such as linters, formatters, or testing frameworks.
 
-4.  **Install PyRC in Editable Mode**:
-    To make your local changes immediately effective without reinstalling, install PyRC in "editable" mode:
+4.  **Install tIRC in Editable Mode**:
+    To make your local changes immediately effective without reinstalling, install tIRC in "editable" mode:
     ```bash
     pip install -e .
     ```
-    The `.` refers to the current directory (the root of the PyRC project).
+    The `.` refers to the current directory (the root of the tIRC project).
 
-## Running PyRC from Source
+## Running tIRC from Source
 
-Once set up, you can run your local development version of PyRC from the project's root directory:
+Once set up, you can run your local development version of tIRC from the project's root directory:
 
 ```bash
-python pyrc.py
+python tirc.py
 ```
 
-Or, if `pyrc_core` is structured as a runnable module:
+Or, if `tirc_core` is structured as a runnable module:
 
 ```bash
-python -m pyrc_core
+python -m tirc_core
 ```
 
 Refer to the project's specific instructions if these commands differ.
 
 ## Code Style and Linting
 
-PyRC follows PEP 8 guidelines. Ensure your contributions adhere to this standard. The project may use linters and formatters (like Flake8, Black, or Pylint). Check for configuration files (e.g., `pyproject.toml`, `.flake8`) and contribution guidelines for specific tools and commands to run them.
+tIRC follows PEP 8 guidelines. Ensure your contributions adhere to this standard. The project may use linters and formatters (like Flake8, Black, or Pylint). Check for configuration files (e.g., `pyproject.toml`, `.flake8`) and contribution guidelines for specific tools and commands to run them.
 
 Example (if Black and Flake8 are used):
 
@@ -96,7 +96,7 @@ flake8 .
 
 ## Running Tests
 
-PyRC uses `pytest` for testing, as indicated in the "Contributing" section of the `README.md`. To run tests:
+tIRC uses `pytest` for testing, as indicated in the "Contributing" section of the `README.md`. To run tests:
 
 ```bash
 pytest tests/

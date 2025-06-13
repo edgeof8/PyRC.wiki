@@ -1,4 +1,4 @@
-### [[PyRC Wiki Home|Home]]
+### [[tIRC Wiki Home|Home]]
 
 **Getting Started**
 

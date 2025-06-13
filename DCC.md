@@ -1,6 +1,6 @@
-PyRC implements the DCC protocol, enabling secure and efficient direct communication and file transfers between IRC clients without relaying data through the IRC server. This provides better speed and reliability for large transfers.
+tIRC implements the DCC protocol, enabling secure and efficient direct communication and file transfers between IRC clients without relaying data through the IRC server. This provides better speed and reliability for large transfers.
 
-**DCC Overview:** DCC establishes a direct TCP connection between two IRC clients. PyRC's DCC implementation is robust, supporting various transfer modes and security features.
+**DCC Overview:** DCC establishes a direct TCP connection between two IRC clients. tIRC's DCC implementation is robust, supporting various transfer modes and security features.
 
 ### DCC Features
 
@@ -8,13 +8,13 @@ PyRC implements the DCC protocol, enabling secure and efficient direct communica
 
 - **`DCC SEND`**: Initiates an outgoing file transfer to another user.
 - **`DCC GET`**: Accepts an incoming file transfer offer from another user.
-- **`DCC CHAT`**: Establishes a direct chat connection between two clients (currently not fully implemented for interactive use in PyRC, primarily for file transfer control messages).
+- **`DCC CHAT`**: Establishes a direct chat connection between two clients (currently not fully implemented for interactive use in tIRC, primarily for file transfer control messages).
 - **`DCC RESUME`**: Allows resuming interrupted file transfers from where they left off.
 
 #### Transfer Modes & Capabilities
 
 - **Active Mode**: The sender initiates a connection to the receiver's specified IP/port.
-- **Passive Mode (Reverse DCC)**: The receiver initiates a connection to the sender's specified IP/port, useful for clients behind NAT/firewalls. PyRC supports token-based passive offers.
+- **Passive Mode (Reverse DCC)**: The receiver initiates a connection to the sender's specified IP/port, useful for clients behind NAT/firewalls. tIRC supports token-based passive offers.
 - **Configurable Port Range**: Define a range of local ports for listening sockets.
 - **Advertised IP**: Option to manually specify an advertised IP address for NAT traversal.
 - **Checksum Verification**: Supports MD5, SHA1, etc., to verify file integrity after transfer.
@@ -24,15 +24,15 @@ PyRC implements the DCC protocol, enabling secure and efficient direct communica
 
 ### Key DCC Components
 
-- **`DCCManager`** (`pyrc_core/dcc/dcc_manager.py`): The central orchestrator for all DCC functionality. It manages the lifecycle of all active transfers, delegates specific tasks to `DCCSendManager` and `DCCReceiveManager`, and handles incoming DCC CTCP requests.
-- **`DCCSendManager`** (`pyrc_core/dcc/dcc_send_manager.py`): Manages all outgoing DCC file transfers, including queuing multiple files for a single peer, initiating connections, and tracking progress.
-- **`DCCReceiveManager`** (`pyrc_core/dcc/dcc_receive_manager.py`): Manages all incoming DCC file transfers, handling acceptance of offers, establishing connections, and saving received data.
-- **`DCCPassiveOfferManager`** (`pyrc_core/dcc/dcc_passive_offer_manager.py`): Specifically handles passive (reverse) DCC offers, generating and tracking unique tokens for these transfers.
-- **`DCCTransfer` (Base Class)** (`pyrc_core/dcc/dcc_transfer.py`): Abstract base class defining common properties and methods for both send and receive transfers. Concrete classes like `DCCSendTransfer` and `DCCReceiveTransfer` inherit from it.
+- **`DCCManager`** (`tirc_core/dcc/dcc_manager.py`): The central orchestrator for all DCC functionality. It manages the lifecycle of all active transfers, delegates specific tasks to `DCCSendManager` and `DCCReceiveManager`, and handles incoming DCC CTCP requests.
+- **`DCCSendManager`** (`tirc_core/dcc/dcc_send_manager.py`): Manages all outgoing DCC file transfers, including queuing multiple files for a single peer, initiating connections, and tracking progress.
+- **`DCCReceiveManager`** (`tirc_core/dcc/dcc_receive_manager.py`): Manages all incoming DCC file transfers, handling acceptance of offers, establishing connections, and saving received data.
+- **`DCCPassiveOfferManager`** (`tirc_core/dcc/dcc_passive_offer_manager.py`): Specifically handles passive (reverse) DCC offers, generating and tracking unique tokens for these transfers.
+- **`DCCTransfer` (Base Class)** (`tirc_core/dcc/dcc_transfer.py`): Abstract base class defining common properties and methods for both send and receive transfers. Concrete classes like `DCCSendTransfer` and `DCCReceiveTransfer` inherit from it.
 - **`dcc_protocol.py`**: Contains utilities for parsing and formatting DCC CTCP messages (e.g., `DCC SEND filename ip port size`).
 - **`dcc_security.py`**: Provides functions for filename sanitization and path validation to prevent malicious file operations.
 
-### Using DCC in PyRC
+### Using DCC in tIRC
 
 #### Initiating a File Transfer (`/dcc send`)
 
@@ -57,7 +57,7 @@ await self.api.dcc_manager.initiate_sends(
 
 #### Handling Incoming Transfers (`/dcc get`, `/dcc accept`)
 
-When an incoming DCC offer is received, PyRC will display a notification in the Status window. You can then accept the transfer using the appropriate command.
+When an incoming DCC offer is received, tIRC will display a notification in the Status window. You can then accept the transfer using the appropriate command.
 
 - **Passive Offer (`DCC SEND token`)**: Use `/dcc get` with the provided filename and token.
   ```plaintext
@@ -155,9 +155,9 @@ async def on_dcc_status_change(event_data: Dict[str, Any]):
     self.api.log_info(f"DCC Transfer [{transfer_id[:8]}] status: {status}")
 ```
 
-### DCC Configuration (`pyterm_irc_config.ini`)
+### DCC Configuration (`tirc_config.ini`)
 
-The `[DCC]` section in your `pyterm_irc_config.ini` file provides extensive options for customizing DCC behavior:
+The `[DCC]` section in your `tirc_config.ini` file provides extensive options for customizing DCC behavior:
 
 ```ini
 [DCC]

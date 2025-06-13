@@ -1,13 +1,13 @@
-This page provides guidance on troubleshooting common problems you might encounter while using PyRC. For detailed logging and debugging techniques, refer to the [Debugging And Logging](Debugging-And-Logging.md) page.
+This page provides guidance on troubleshooting common problems you might encounter while using tIRC. For detailed logging and debugging techniques, refer to the [Debugging And Logging](Debugging-And-Logging.md) page.
 
 ## General Troubleshooting Steps
 
 1.  **Check Logs**: This is often the first and most important step. Increase log verbosity if necessary (see [Debugging And Logging](Debugging-And-Logging.md)).
-2.  **Verify Configuration**: Ensure your `config/pyterm_irc_config.ini` is correctly set up, especially server details, nicks, and authentication info. Compare with `pyterm_irc_config.ini.example`.
-3.  **Restart PyRC**: Sometimes, a simple restart can resolve temporary glitches.
-4.  **Update PyRC**: Ensure you are running the latest stable version of PyRC, or the specific version you intend to use.
+2.  **Verify Configuration**: Ensure your `config/tirc_config.ini` is correctly set up, especially server details, nicks, and authentication info. Compare with `tirc_config.ini.example`.
+3.  **Restart tIRC**: Sometimes, a simple restart can resolve temporary glitches.
+4.  **Update tIRC**: Ensure you are running the latest stable version of tIRC, or the specific version you intend to use.
 5.  **Disable Scripts**: If you suspect a script might be causing issues, try temporarily disabling custom scripts (via the `[Scripts]` section `disabled_scripts` in config, or by moving them out of the `scripts/` directory) to see if the problem persists.
-6.  **Check Network Connection**: Ensure your internet connection is stable and that no firewalls are blocking PyRC's access to IRC ports.
+6.  **Check Network Connection**: Ensure your internet connection is stable and that no firewalls are blocking tIRC's access to IRC ports.
 
 ## Common Problem Areas
 
@@ -29,10 +29,10 @@ This page provides guidance on troubleshooting common problems you might encount
 ### Configuration Problems
 
 - **Symptom**: Settings not taking effect, client behaving unexpectedly.
-  - **Check**: Syntax in `pyterm_irc_config.ini`. Ensure sections `[SectionName]` and keys `key = value` are correct.
-  - **Use**: `/rehash` command after manual edits to `config.ini` while PyRC is running.
+  - **Check**: Syntax in `tirc_config.ini`. Ensure sections `[SectionName]` and keys `key = value` are correct.
+  - **Use**: `/rehash` command after manual edits to `config.ini` while tIRC is running.
   - **Use**: `/save` command to ensure in-client changes with `/set` are persisted.
-  - **Check**: PyRC startup logs for any configuration parsing errors.
+  - **Check**: tIRC startup logs for any configuration parsing errors.
 
 ### UI Glitches or Freezes
 
@@ -50,7 +50,7 @@ This page provides guidance on troubleshooting common problems you might encount
   - **Check**: Ensure the script has a `create_script(api_handler)` factory function.
   - **Check**: Ensure event handlers and command handlers have the correct signatures.
   - **Use**: `self.api.log_info()`, `self.api.log_error()` within your script for debugging.
-  - **Refer**: To [Scripting PyRC](Scripting.md) and [Script API Reference](Script-API-Reference.md).
+  - **Refer**: To [Scripting tIRC](Scripting.md) and [Script API Reference](Script-API-Reference.md).
 
 ### DCC Transfer Failures
 
@@ -68,13 +68,13 @@ _(This section can be expanded over time with actual FAQs)_
 
 - **Q: How do I auto-connect to a server and join channels on startup?**
 
-  - **A**: In `config/pyterm_irc_config.ini`, under your desired `[Server.YourServerName]` section, set `auto_connect = true` and list channels in `channels = #chan1,#chan2`. Only one server can have `auto_connect = true`.
+  - **A**: In `config/tirc_config.ini`, under your desired `[Server.YourServerName]` section, set `auto_connect = true` and list channels in `channels = #chan1,#chan2`. Only one server can have `auto_connect = true`.
 
 - **Q: How do I use SASL authentication?**
 
-  - **A**: In your server configuration block, set `sasl_username = your_account_name` and `sasl_password = your_sasl_password`. Ensure the server supports SASL PLAIN (or other mechanisms if PyRC adds support for them).
+  - **A**: In your server configuration block, set `sasl_username = your_account_name` and `sasl_password = your_sasl_password`. Ensure the server supports SASL PLAIN (or other mechanisms if tIRC adds support for them).
 
 - **Q: My script isn't loading. What should I do?**
-  - **A**: Check PyRC's startup logs for messages from `ScriptManager`. Ensure your script is in the correct `scripts/` directory, has no syntax errors, and includes the `create_script(api_handler)` function. Check for any missing dependencies if your script uses external libraries.
+  - **A**: Check tIRC's startup logs for messages from `ScriptManager`. Ensure your script is in the correct `scripts/` directory, has no syntax errors, and includes the `create_script(api_handler)` function. Check for any missing dependencies if your script uses external libraries.
 
 If you cannot resolve an issue using these tips and the available documentation, please consider seeking help via the channels listed on the [Support](Support.md) page.

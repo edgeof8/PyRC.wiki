@@ -1,4 +1,4 @@
-# PyRC Wiki Style Guide
+# tIRC Wiki Style Guide
 
 ## Design System
 

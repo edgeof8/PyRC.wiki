@@ -1,4 +1,4 @@
-Get started with PyRC in a few easy steps.
+Get started with tIRC in a few easy steps.
 
 ### Prerequisites
 
@@ -7,31 +7,31 @@ Get started with PyRC in a few easy steps.
 - `windows-curses` (on Windows)
 - `pyfiglet` (optional, for `/ascii` command)
 
-**Easy Setup:** Follow these steps to get PyRC up and running quickly.
+**Easy Setup:** Follow these steps to get tIRC up and running quickly.
 
 ### Installation
 
-PyRC can be installed directly from PyPI:
+tIRC can be installed directly from PyPI:
 
 ```
-pip install pyrc
+pip install tirc
 ```
 
 Alternatively, you can install the latest development version from GitHub:
 
 ```
-pip install git+https://github.com/edgeof8/PyRC.git
+pip install git+https://github.com/edgeof8/tIRC.git
 ```
 
 ### Configuration
 
-PyRC uses `pyterm_irc_config.ini` in its root directory. To get started, copy the example configuration file:
+tIRC uses `tirc_config.ini` in its root directory. To get started, copy the example configuration file:
 
 ```
-cp pyterm_irc_config.ini.example pyterm_irc_config.ini
+cp tirc_config.ini.example tirc_config.ini
 ```
 
-Then, edit `pyterm_irc_config.ini` to customize your server settings and identity. A basic example:
+Then, edit `tirc_config.ini` to customize your server settings and identity. A basic example:
 
 ```ini
 [Server.YourServerName]
@@ -48,12 +48,12 @@ realname = Your Real Name
 
 For more detailed configuration options, refer to the [Advanced Usage](Advanced-Usage.md) section.
 
-### Running PyRC
+### Running tIRC
 
-Once installed and configured, run PyRC from your terminal:
+Once installed and configured, run tIRC from your terminal:
 
 ```
-pyrc
+tirc
 ```
 
 #### Command-line Overrides
@@ -61,15 +61,15 @@ pyrc
 You can override server settings directly from the command line:
 
 ```
-pyrc --connect irc.example.com --nick MyNick --channel #mychannel
+tirc --connect irc.example.com --nick MyNick --channel #mychannel
 ```
 
 #### Headless Mode
 
-To run PyRC without a UI (e.g., for bots or automated testing), use the `--headless` flag:
+To run tIRC without a UI (e.g., for bots or automated testing), use the `--headless` flag:
 
 ```
-pyrc --headless --connect irc.libera.chat
+tirc --headless --connect irc.libera.chat
 ```
 
 #### Troubleshooting

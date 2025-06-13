@@ -1,4 +1,4 @@
-PyRC is licensed under the MIT License.
+tIRC is licensed under the MIT License.
 
 Copyright (c) [Year] [edgeof8 or Project Maintainers]
 
